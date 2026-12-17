@@ -1,6 +1,6 @@
 import type { Locale } from '@/lib/i18n';
-import { ar, type Dict } from './ar';
-import { en } from './en';
+import { ar, type Dict } from './ar.ts';
+import { en } from './en.ts';
 
 export type { Dict };
 

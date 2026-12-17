@@ -25,3 +25,19 @@ body {
     font-family: var(--ff-body), sans-serif;
 }
 
+
+/* Product descriptions (src/lib/richText.ts keeps only these tags). */
+.rich p + p,
+.rich p + ul,
+.rich ul + p {
+    margin-top: 0.75rem;
+}
+.rich ul,
+.rich ol {
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+}
+.rich strong,
+.rich b {
+    color: var(--c-ink);
+}
