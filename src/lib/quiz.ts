@@ -82,3 +82,18 @@ export const isComplete = (a: QuizAnswers): boolean =>
         const v = a[q.key];
         return Array.isArray(v) ? v.length > 0 : !!v;
     });
+
+/**
+ * The searches the result tries in turn, each in stock: everything answered,
+ * then the looser ones, then any perfume in stock — so every answer set
+ * finds something. A level the same as the one before is not asked again.
+ */
+export const quizLevels = (a: QuizAnswers): Record<string, string>[] => {
+    const { primary, fallback, broad } = quizQuery(a);
+    const levels: Record<string, string>[] = [];
+    for (const level of [primary, fallback, broad, {}]) {
+        const withStock = { ...level, inStock: 'true' };
+        if (!levels.some((l) => JSON.stringify(l) === JSON.stringify(withStock))) levels.push(withStock);
+    }
+    return levels;
+};

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { quizQuery, encodeAnswers, decodeAnswers, isComplete } from './quiz.ts';
+import { quizQuery, quizLevels, encodeAnswers, decodeAnswers, isComplete } from './quiz.ts';
 import { questions } from '../content/quiz.ts';
 
 const full = { for: 'men', season: 'winter', occasion: 'evening', families: ['oud', 'amber'], strength: 'strong', budget: '25' };
@@ -54,4 +54,17 @@ test('complete only when every question is answered', () => {
     assert.equal(isComplete({ ...full, families: [] }), false);
     assert.equal(isComplete({ for: 'men' }), false);
     assert.equal(questions.length, 6);
+});
+
+test('the levels end with any in-stock perfume, so every answer set finds something', () => {
+    const levels = quizLevels(full);
+    assert.deepEqual(levels.at(-1), { inStock: 'true' });
+    assert.ok(levels.every((l) => l.inStock === 'true'), 'every level, and so «see all», is in stock');
+    assert.deepEqual(levels[0], { ...quizQuery(full).primary, inStock: 'true' });
+});
+
+test('levels that come out the same are asked once', () => {
+    // Only who and budget answered: primary, fallback and broad are all the same query.
+    assert.equal(quizLevels({ for: 'men', budget: '25' }).length, 2);
+    assert.equal(quizLevels({}).length, 1);
 });

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { t } from '@/dictionaries';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { listingQuery } from '@/lib/listing';
-import { decodeAnswers, isComplete, quizQuery } from '@/lib/quiz';
+import { decodeAnswers, isComplete, quizLevels } from '@/lib/quiz';
 import { storeGet } from '@/lib/storeApi';
 import type { ProductList, StoreProduct } from '@/lib/types';
 import { ProductCard } from '@/components/product/ProductCard';
@@ -20,7 +20,7 @@ const threeFor = async (params: Record<string, string>): Promise<StoreProduct[]>
     const { api } = listingQuery(params);
     delete api.facets;
     try {
-        const list = await storeGet<ProductList>('/products', { ...api, inStock: 'true', limit: 3 }, { tags: ['catalogue'] });
+        const list = await storeGet<ProductList>('/products', { ...api, limit: 3 }, { tags: ['catalogue'] });
         return list.items;
     } catch {
         return [];
@@ -48,11 +48,11 @@ export default async function QuizPage({ params, searchParams }: PageProps<'/[lo
             </main>
         );
 
-    const { primary, fallback, broad } = quizQuery(answers);
+    const levels = quizLevels(answers);
     let results: StoreProduct[] = [];
     // «شاهد كل النتائج» opens the most specific level that found anything.
-    let seeAll: Record<string, string> = primary;
-    for (const [i, level] of [primary, fallback, broad].entries()) {
+    let seeAll: Record<string, string> = levels[0];
+    for (const [i, level] of levels.entries()) {
         if (results.length >= 3) break;
         const found = await threeFor(level);
         if (!results.length && found.length && i > 0) seeAll = level;
