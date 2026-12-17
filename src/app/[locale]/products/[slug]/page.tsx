@@ -11,6 +11,7 @@ import { nameOf, notifyText, productFaq, similarText, specRows } from '@/lib/pro
 import { getStore } from '@/lib/store';
 import { plainText, safeHtml } from '@/lib/richText';
 import { jsonLdScript } from '@/lib/jsonLd';
+import { slugify } from '@/lib/inspired';
 import { StoreApiError, storeGet } from '@/lib/storeApi';
 import type { StoreProduct } from '@/lib/types';
 import { waLink } from '@/lib/whatsapp';
@@ -140,7 +141,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
                                     {p.inspiredBy.name}
                                     {p.inspiredBy.house ? ` — ${p.inspiredBy.house}` : ''}
                                 </strong>{' '}
-                                <Link href={l('/shop')} className="text-[var(--c-accent)] underline underline-offset-4">
+                                <Link href={l(`/shop#${slugify(p.inspiredBy.name)}`)} className="text-[var(--c-accent)] underline underline-offset-4">
                                     {d.product.compare}
                                 </Link>
                             </p>
