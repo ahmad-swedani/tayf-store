@@ -1,0 +1,31 @@
+import type { Localized } from '@/lib/types';
+
+/** One line per family, season, occasion and gender, for the categories pages. */
+export const categoryLines: Record<string, Localized> = {
+    oriental: { ar: 'بخور وعنبر وتوابل دافئة، عطور الحضور والفخامة.', en: 'Incense, amber and warm spice — perfumes of presence.' },
+    woody: { ar: 'صندل وأرز ونجيل وباتشولي، دفء هادئ يدوم.', en: 'Sandalwood, cedar, vetiver and patchouli — quiet, lasting warmth.' },
+    floral: { ar: 'ورد وياسمين وزهر البرتقال، من الناعم إلى الجريء.', en: 'Rose, jasmine and orange blossom, from soft to bold.' },
+    fresh: { ar: 'خفة ونظافة، للنهار والجو الحار.', en: 'Light and clean, for daytime and warm weather.' },
+    gourmand: { ar: 'فانيلا وكراميل وقهوة وحلويات.', en: 'Vanilla, caramel, coffee and sweets.' },
+    fougere: { ar: 'لافندر وطحلب البلوط، روح الحلاقة الكلاسيكية.', en: 'Lavender and oakmoss — the classic barbershop spirit.' },
+    citrus: { ar: 'برغموت وليمون وبرتقال، إشراقة أولى.', en: 'Bergamot, lemon and orange — a bright opening.' },
+    aquatic: { ar: 'هواء البحر والنوتات المائية الباردة.', en: 'Sea air and cool aquatic notes.' },
+    spicy: { ar: 'فلفل وهيل وقرفة وزعفران.', en: 'Pepper, cardamom, cinnamon and saffron.' },
+    leather: { ar: 'جلد ودخان وتبغ، عطور بشخصية.', en: 'Leather, smoke and tobacco — perfumes with character.' },
+    musky: { ar: 'مسك أبيض ونعومة البودرة.', en: 'White musk and powdery softness.' },
+    amber: { ar: 'عنبر وراتنجات دافئة وحلاوة خفيفة.', en: 'Amber, warm resins and a light sweetness.' },
+    oud: { ar: 'العود بكل طبقاته، من الدخاني إلى الوردي.', en: 'Oud in every shade, smoky to rosy.' },
+    fruity: { ar: 'فواكه حمراء واستوائية، بهجة ولون.', en: 'Red and tropical fruit — colour and joy.' },
+    winter: { ar: 'عطور دافئة وثقيلة تثبت في البرد.', en: 'Warm, rich perfumes that hold in the cold.' },
+    summer: { ar: 'عطور منعشة لا تثقل في الحر.', en: 'Fresh perfumes that stay light in the heat.' },
+    spring: { ar: 'زهور وخضرة وانتعاش.', en: 'Flowers, greenery and freshness.' },
+    autumn: { ar: 'توابل وأخشاب ودفء بين الفصلين.', en: 'Spice, woods and in-between warmth.' },
+    evening: { ar: 'للسهرات والمناسبات الليلية.', en: 'For evenings and nights out.' },
+    office: { ar: 'هادئة ونظيفة للدوام والاجتماعات.', en: 'Calm and clean for the office.' },
+    wedding: { ar: 'عطور لافتة للأعراس والأفراح.', en: 'Statement perfumes for weddings.' },
+    daily: { ar: 'سهلة ومريحة لكل يوم.', en: 'Easy, comfortable everyday wear.' },
+    gifts: { ar: 'اختيارات تصلح هدية ومغلفة مجاناً.', en: 'Picks that make a gift, wrapped free.' },
+    men: { ar: 'مختارات رجالية.', en: "Men's selection." },
+    women: { ar: 'مختارات نسائية.', en: "Women's selection." },
+    unisex: { ar: 'عطور لكل من يحب العطر.', en: 'Perfumes for anyone who loves scent.' },
+};

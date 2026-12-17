@@ -22,7 +22,12 @@ export interface ActiveFilters {
     [key: string]: string[] | string | boolean | undefined;
 }
 
-export const listingQuery = (raw: Raw) => {
+/**
+ * `fixed`: what the page itself is about (a brand page's company, a category
+ * page's family) — it wins over the URL and is not one of the shopper's own
+ * filters.
+ */
+export const listingQuery = (raw: Raw, fixed: Record<string, string> = {}) => {
     const api: Record<string, string | number> = { facets: 1, limit: PAGE_SIZE };
     const active: ActiveFilters = {};
     for (const key of MULTI) {
@@ -48,8 +53,14 @@ export const listingQuery = (raw: Raw) => {
         const n = Number(one(raw[key]));
         if (one(raw[key]) !== '' && Number.isFinite(n) && n >= 0) api[key] = active[key] = String(n);
     }
+    const category = one(raw.category).trim();
+    if (/^[a-z0-9-]{1,80}$/i.test(category)) api.category = active.category = category;
     const page = Number(one(raw.page));
     if (Number.isInteger(page) && page > 1) api.page = page;
+    for (const [key, value] of Object.entries(fixed)) {
+        api[key] = value;
+        delete active[key];
+    }
     return { api, active };
 };
 

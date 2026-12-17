@@ -38,3 +38,15 @@ test('toggleFilter adds and removes a value, and always returns to page 1', () =
     assert.equal(toggleFilter(new URLSearchParams(''), 'inStock', 'true').get('inStock'), 'true');
     assert.equal(toggleFilter(new URLSearchParams('inStock=true'), 'inStock', 'true').has('inStock'), false);
 });
+
+test('a category is passed through (the home’s category links)', () => {
+    assert.equal(listingQuery({ category: 'perfume' }).api.category, 'perfume');
+    assert.equal(listingQuery({ category: 'per fume!' }).api.category, undefined);
+});
+
+test('fixed params win over the URL and are not shown as the shopper’s own', () => {
+    const { api, active } = listingQuery({ company: 'other', family: 'woody' }, { company: 'ibraq' });
+    assert.equal(api.company, 'ibraq');
+    assert.equal(api.family, 'woody');
+    assert.equal(active.company, undefined);
+});

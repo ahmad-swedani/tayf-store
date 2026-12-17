@@ -107,6 +107,7 @@ export const ar = {
     listing: {
         allTitle: 'كل العطور الأصلية',
         count: '{count} منتج',
+        houses: '{count} دار عطور',
         filters: 'الفلاتر',
         clear: 'مسح الكل',
         brand: 'الماركة',

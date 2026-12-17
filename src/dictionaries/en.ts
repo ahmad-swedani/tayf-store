@@ -109,6 +109,7 @@ export const en: Dict = {
     listing: {
         allTitle: 'All authentic perfumes',
         count: '{count} products',
+        houses: '{count} perfume houses',
         filters: 'Filters',
         clear: 'Clear all',
         brand: 'Brand',
