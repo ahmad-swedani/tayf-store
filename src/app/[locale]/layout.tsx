@@ -1,14 +1,22 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Amiri, Cormorant_Garamond, IBM_Plex_Sans_Arabic, Inter } from 'next/font/google';
+import { Almarai, Tajawal } from 'next/font/google';
 import { LOCALES, dirOf, isLocale } from '@/lib/i18n';
 import { t } from '@/dictionaries';
+import { getCatalogueFacets, getStore } from '@/lib/store';
+import { themeVars } from '@/lib/theme';
+import { CartProvider } from '@/components/cart/CartProvider';
+import { AnnouncementBar } from '@/components/frame/AnnouncementBar';
+import { Header } from '@/components/frame/Header';
+import { Footer } from '@/components/frame/Footer';
+import { MobileBar } from '@/components/frame/MobileBar';
+import { navItems } from '@/components/frame/nav';
 import '../globals.css';
 
-const display = Amiri({ variable: '--font-display-ar', subsets: ['arabic', 'latin'], weight: ['400', '700'] });
-const displayEn = Cormorant_Garamond({ variable: '--font-display-en', subsets: ['latin'], weight: ['400', '500', '600', '700'] });
-const body = IBM_Plex_Sans_Arabic({ variable: '--font-body-ar', subsets: ['arabic', 'latin'], weight: ['300', '400', '500', '600', '700'] });
-const bodyEn = Inter({ variable: '--font-body-en', subsets: ['latin'] });
+// The shop's own fonts (storeTheme.fonts: Almarai for display, Tajawal for
+// body); both carry Latin, so /en uses them too.
+const display = Almarai({ variable: '--ff-display', subsets: ['arabic'], weight: ['300', '400', '700', '800'] });
+const body = Tajawal({ variable: '--ff-body', subsets: ['arabic', 'latin'], weight: ['300', '400', '500', '700'] });
 
 export function generateStaticParams() {
     return LOCALES.map((locale) => ({ locale }));
@@ -24,9 +32,23 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
     const { locale } = await params;
     if (!isLocale(locale)) notFound();
+    const [store, facets] = await Promise.all([getStore(), getCatalogueFacets()]);
+    const d = t(locale);
     return (
-        <html lang={locale} dir={dirOf(locale)} className={`${display.variable} ${displayEn.variable} ${body.variable} ${bodyEn.variable}`}>
-            <body className={locale === 'ar' ? 'font-ar' : 'font-en'}>{children}</body>
+        <html lang={locale} dir={dirOf(locale)} className={`${display.variable} ${body.variable}`}>
+            <body style={themeVars(store.theme) as React.CSSProperties} className="antialiased">
+                <CartProvider>
+                    <AnnouncementBar store={store} locale={locale} />
+                    <Header store={store} locale={locale} />
+                    {children}
+                    <Footer store={store} facets={facets} locale={locale} />
+                    <MobileBar
+                        locale={locale}
+                        labels={{ home: d.nav.home, shop: d.nav.shop, quiz: d.nav.quizShort, bag: d.nav.bag, menu: d.nav.menu, close: d.nav.close, language: d.nav.language }}
+                        menu={navItems(d)}
+                    />
+                </CartProvider>
+            </body>
         </html>
     );
 }

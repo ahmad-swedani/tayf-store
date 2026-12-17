@@ -12,6 +12,7 @@ export const ar = {
         categories: 'التصنيفات',
         journal: 'المجلة',
         quiz: 'اختبار العطر',
+        quizShort: 'الاختبار',
         shop: 'تسوق',
         bag: 'السلة',
         menu: 'القائمة',

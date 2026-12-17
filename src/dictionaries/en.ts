@@ -14,6 +14,7 @@ export const en: Dict = {
         categories: 'Categories',
         journal: 'Journal',
         quiz: 'Scent Quiz',
+        quizShort: 'Quiz',
         shop: 'Shop',
         bag: 'Bag',
         menu: 'Menu',

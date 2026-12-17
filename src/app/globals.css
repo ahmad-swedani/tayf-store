@@ -5,33 +5,23 @@
 :root {
     --c-bg: #faf7f2;
     --c-surface: #ffffff;
-    --c-ink: #1c1917;
-    --c-muted: #78716c;
-    --c-border: #e7e1d8;
-    --c-accent: #8a6a3b;
+    --c-ink: #1a1714;
+    --c-muted: #6b635a;
+    --c-border: #e5dfd5;
+    --c-accent: #8a6b2f;
     --c-accent-ink: #ffffff;
 }
 
+/* Almarai (display) and Tajawal (body), loaded by next/font in the locale
+   layout as --ff-display / --ff-body. */
 @theme inline {
-    --font-display: var(--font-display-active);
-    --font-body: var(--font-body-active);
-}
-
-.font-ar {
-    --font-display-active: var(--font-display-ar), serif;
-    --font-body-active: var(--font-body-ar), sans-serif;
-}
-.font-en {
-    --font-display-active: var(--font-display-en), serif;
-    --font-body-active: var(--font-body-en), sans-serif;
+    --font-display: var(--ff-display), sans-serif;
+    --font-sans: var(--ff-body), sans-serif;
 }
 
 body {
     background: var(--c-bg);
     color: var(--c-ink);
-    font-family: var(--font-body-active);
+    font-family: var(--ff-body), sans-serif;
 }
 
-.font-display {
-    font-family: var(--font-display-active);
-}
