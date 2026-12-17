@@ -10,6 +10,7 @@ import { AnnouncementBar } from '@/components/frame/AnnouncementBar';
 import { Header } from '@/components/frame/Header';
 import { Footer } from '@/components/frame/Footer';
 import { MobileBar } from '@/components/frame/MobileBar';
+import { BackToTop } from '@/components/frame/BackToTop';
 import { navItems } from '@/components/frame/nav';
 import '../globals.css';
 
@@ -40,13 +41,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
     const [store, facets] = await Promise.all([getStore(), getCatalogueFacets()]);
     const d = t(locale);
     return (
-        <html lang={locale} dir={dirOf(locale)} className={`${display.variable} ${body.variable}`}>
+        <html lang={locale} dir={dirOf(locale)} data-scroll-behavior="smooth" className={`${display.variable} ${body.variable}`}>
             <body style={themeVars(store.theme) as React.CSSProperties} className="antialiased">
                 <CartProvider>
                     <AnnouncementBar store={store} locale={locale} />
                     <Header store={store} locale={locale} />
                     {children}
                     <Footer store={store} facets={facets} locale={locale} />
+                    <BackToTop label={d.common.backToTop} />
                     <MobileBar
                         locale={locale}
                         labels={{ home: d.nav.home, shop: d.nav.shop, quiz: d.nav.quizShort, bag: d.nav.bag, menu: d.nav.menu, close: d.nav.close, language: d.nav.language }}

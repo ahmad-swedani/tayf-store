@@ -94,7 +94,7 @@ export default async function ShopPage({ params }: PageProps<'/[locale]/shop'>) 
             {featured.length > 0 && (
                 <section className="mt-16">
                     <h2 className="mb-6 font-display text-2xl font-bold">{ar ? 'بدائل متوفرة الآن' : 'Alternatives in stock now'}</h2>
-                    <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
                         {featured.map((p) => (
                             <ProductCard key={p._id} item={p} locale={locale} />
                         ))}

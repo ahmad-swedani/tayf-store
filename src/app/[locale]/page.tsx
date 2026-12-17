@@ -62,7 +62,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
             <section className="relative overflow-hidden border-b border-[var(--c-border)]">
                 {slide?.image && <Image src={slide.image} alt="" fill priority sizes="100vw" className="object-cover opacity-25" />}
                 <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 lg:grid-cols-[1.4fr_1fr] lg:px-8 lg:py-28">
-                    <div className="flex flex-col gap-6">
+                    <div className="arrive flex flex-col gap-6">
                         <p className="text-sm text-[var(--c-accent)]">{pick(hero.eyebrow, locale)}</p>
                         <h1 className="font-display text-4xl font-extrabold leading-[1.15] md:text-6xl">{pick(slide?.headline || hero.title, locale)}</h1>
                         <p className="max-w-xl text-lg leading-8 text-[var(--c-muted)]">{pick(slide?.sub || hero.sub, locale)}</p>
@@ -95,7 +95,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
             </section>
 
             {/* Search by note or house. */}
-            <section className="mx-auto max-w-3xl px-4 py-16 text-center">
+            <section className="reveal mx-auto max-w-3xl px-4 py-16 text-center">
                 <h2 className="mb-6 font-display text-2xl font-bold">{pick(noteSearch.title, locale)}</h2>
                 <form action={l('/products')} className="flex gap-2">
                     <input name="search" placeholder={d.search.placeholder} className="min-w-0 flex-1 rounded-full border border-[var(--c-border)] bg-[var(--c-surface)] px-5 py-3 outline-none focus:border-[var(--c-accent)]" />
@@ -111,16 +111,16 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
             </section>
 
             <div className="mx-auto flex max-w-7xl flex-col gap-24 px-4 lg:px-8">
-                <section>
+                <section className="reveal">
                     <SectionHead index="I" title={locale === 'ar' ? 'المختارات' : 'The selection'} href={l('/products')} linkLabel={d.common.viewAll} />
-                    <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-6">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-6">
                         {featured.map((item, i) => (
                             <ProductCard key={item._id} item={item} locale={locale} priority={i < 2} />
                         ))}
                     </div>
                 </section>
 
-                <section>
+                <section className="reveal">
                     <SectionHead index="II" title={locale === 'ar' ? 'العائلات العطرية' : 'Scent families'} href={l('/categories')} linkLabel={d.common.viewAll} />
                     <div className="grid gap-px overflow-hidden rounded-md border border-[var(--c-border)] bg-[var(--c-border)] sm:grid-cols-2 lg:grid-cols-3">
                         {familyTiles.map((f) => (
@@ -135,7 +135,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
                     </div>
                 </section>
 
-                <section>
+                <section className="reveal">
                     <SectionHead index="III" title={locale === 'ar' ? 'الدور' : 'The houses'} href={l('/brands')} linkLabel={d.common.viewAll} />
                     <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
                         {brands.slice(0, 6).map((b) => (
@@ -157,7 +157,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
                     </ul>
                 </section>
 
-                <section>
+                <section className="reveal">
                     <SectionHead index="IV" title={locale === 'ar' ? 'التصنيفات' : 'Categories'} href={l('/categories')} linkLabel={d.common.viewAll} />
                     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                         {(facets?.categories || []).map((c) => (
@@ -181,7 +181,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
                     </div>
                 </section>
 
-                <section>
+                <section className="reveal">
                     <SectionHead index="V" title={locale === 'ar' ? 'لمن العطر' : 'Who it is for'} />
                     <div className="grid gap-4 md:grid-cols-3">
                         {genders.map((g) => (
@@ -200,7 +200,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
                     </div>
                 </section>
 
-                <section>
+                <section className="reveal">
                     <h2 className="mb-8 font-display text-3xl font-bold">{locale === 'ar' ? 'لماذا طيف' : 'Why Tayf'}</h2>
                     <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
                         {whyUs.map((w) => (
@@ -213,7 +213,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
                 </section>
 
                 {testimonials && (
-                    <section>
+                    <section className="reveal">
                         <h2 className="mb-8 font-display text-3xl font-bold">{locale === 'ar' ? 'آراء زبائننا' : 'What our customers say'}</h2>
                         <div className="grid gap-4 md:grid-cols-3">
                             {testimonials.map((x, i) => (
@@ -227,7 +227,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
                     </section>
                 )}
 
-                <section className="mx-auto w-full max-w-3xl">
+                <section className="reveal mx-auto w-full max-w-3xl">
                     <h2 className="mb-6 font-display text-3xl font-bold">{d.footer.faq}</h2>
                     <div className="divide-y divide-[var(--c-border)] border-y border-[var(--c-border)]">
                         {homeFaq.map((f) => (

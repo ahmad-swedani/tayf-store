@@ -136,7 +136,7 @@ export async function Listing({
                             )}
                         </p>
                     ) : (
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
+                        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
                             {list.items.map((item, i) => (
                                 <ProductCard key={item._id} item={item} locale={locale} priority={i < 4} />
                             ))}

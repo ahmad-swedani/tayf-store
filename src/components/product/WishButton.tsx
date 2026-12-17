@@ -13,9 +13,9 @@ export function WishButton({ productId, label }: { productId: string; label: str
             aria-label={label}
             aria-pressed={on}
             onClick={() => toggleWish(productId)}
-            className={`absolute end-2 top-2 rounded-full bg-[var(--c-bg)]/90 p-2 ${on ? 'text-[var(--c-accent)]' : 'text-[var(--c-ink)]'}`}
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--c-border)] bg-[var(--c-surface)]/95 shadow-xs transition-[transform,color,border-color] duration-200 hover:scale-105 hover:border-[color-mix(in_srgb,var(--c-accent)_60%,transparent)] active:scale-95 ${on ? 'text-[var(--c-accent)]' : 'text-[var(--c-ink)]'}`}
         >
-            <HeartIcon className="h-4 w-4" filled={on} />
+            <HeartIcon className={`h-4 w-4 transition-transform duration-300 ease-out ${on ? 'scale-110' : 'scale-100'}`} filled={on} />
         </button>
     );
 }

@@ -39,6 +39,7 @@ export function Header({ store, locale }: { store: StoreInfo; locale: Locale }) 
                     </span>
                 </div>
             </div>
+            <span aria-hidden className="scroll-progress" />
         </header>
     );
 }

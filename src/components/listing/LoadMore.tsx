@@ -50,7 +50,7 @@ export function LoadMore({
     return (
         <>
             {items.length > 0 && (
-                <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
                     {items.map((item) => (
                         <ProductCard key={item._id} item={item} locale={locale} />
                     ))}

@@ -183,5 +183,6 @@ export const en: Dict = {
         notFoundText: 'The link may have changed, or the product is no longer available.',
         backHome: 'Back to home',
         error: 'Something went wrong, please try again',
+        backToTop: 'Back to top',
     },
 };

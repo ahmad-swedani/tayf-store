@@ -6,6 +6,7 @@ import { fill, t } from '@/dictionaries';
 import { formatNumber, formatPrice } from '@/lib/format';
 import { isLocale, pick, type Locale } from '@/lib/i18n';
 import { productImage, productImages } from '@/lib/images';
+import { cartLineOf } from '@/lib/card';
 import { CONCENTRATION, FAMILY, GENDER, OCCASION, SEASON, label } from '@/lib/productFacts';
 import { nameOf, notifyText, productFaq, similarText, specRows } from '@/lib/productPage';
 import { getStore } from '@/lib/store';
@@ -120,9 +121,11 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
             </nav>
 
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-                <Gallery images={gallery} alt={name} locale={locale} zoomLabel={d.product.zoom} />
+                <div className="arrive">
+                    <Gallery images={gallery} alt={name} locale={locale} zoomLabel={d.product.zoom} />
+                </div>
 
-                <div className="flex flex-col gap-6">
+                <div className="arrive-late flex flex-col gap-6">
                     <div className="flex flex-col gap-3">
                         {brand && p.company?.slug && (
                             <Link href={l(`/brands/${p.company.slug}`)} className="text-sm text-[var(--c-accent)]">
@@ -135,13 +138,16 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
                             <p className="text-sm text-[var(--c-accent)]">★★★★★ <span className="text-[var(--c-muted)]">{fill(d.product.rating, { rating: locale === 'ar' ? '٤٫٦' : '4.6', count: formatNumber(128, locale) })}</span></p>
                         )}
                         {p.inspiredBy?.name && (
-                            <p className="text-sm">
-                                {d.product.inspiredBy}{' '}
-                                <strong>
-                                    {p.inspiredBy.name}
-                                    {p.inspiredBy.house ? ` — ${p.inspiredBy.house}` : ''}
-                                </strong>{' '}
-                                <Link href={l(`/shop#${slugify(p.inspiredBy.name)}`)} className="text-[var(--c-accent)] underline underline-offset-4">
+                            <p className="mt-1 flex flex-col gap-2 rounded-2xl border border-[color-mix(in_srgb,var(--c-accent)_25%,transparent)] bg-[color-mix(in_srgb,var(--c-accent)_5%,transparent)] p-4 text-sm">
+                                <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--c-accent)] ltr:uppercase ltr:tracking-[0.12em]">
+                                        <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-[var(--c-accent)]" />
+                                        {d.product.inspiredBy}
+                                    </span>
+                                    <strong className="font-display text-base underline decoration-[color-mix(in_srgb,var(--c-accent)_60%,transparent)] underline-offset-4">{p.inspiredBy.name}</strong>
+                                    {p.inspiredBy.house && <span className="text-[var(--c-muted)]">{p.inspiredBy.house}</span>}
+                                </span>
+                                <Link href={l(`/shop#${slugify(p.inspiredBy.name)}`)} className="self-start text-xs font-medium text-[var(--c-accent)] hover:underline hover:underline-offset-4">
                                     {d.product.compare}
                                 </Link>
                             </p>
@@ -158,14 +164,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
 
                     {item.inStock ? (
                         <BuyBox
-                            line={{
-                                productId: item._id,
-                                slug: p.slug || item._id,
-                                name: item.displayName?.ar ? item.displayName : p.name,
-                                price: item.currentPrice,
-                                image: productImage(item, 'thumb', localImages as Record<string, string>),
-                                maxOrderable: item.maxOrderable,
-                            }}
+                            line={cartLineOf(item, localImages as Record<string, string>)}
                             max={item.maxOrderable ?? 50}
                             locale={locale}
                             orderLabels={d.order}
@@ -204,7 +203,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
             </div>
 
             {(p.accords?.length || pyramid.length) ? (
-                <section className="mt-20 grid gap-12 lg:grid-cols-2">
+                <section className="reveal mt-20 grid gap-12 lg:grid-cols-2">
                     {p.accords && p.accords.length > 0 && (
                         <div>
                             <h2 className="mb-5 font-display text-2xl font-bold">{d.product.accords}</h2>
@@ -248,7 +247,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
                 </section>
             ) : null}
 
-            <section className="mt-20 grid gap-12 lg:grid-cols-[1.5fr_1fr]">
+            <section className="reveal mt-20 grid gap-12 lg:grid-cols-[1.5fr_1fr]">
                 <div className="flex flex-col gap-8">
                     {description && descMode !== 'hidden' && (
                         <div>
@@ -309,9 +308,9 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
             </section>
 
             {related.items.length > 0 && (
-                <section className="mt-24">
+                <section className="reveal mt-24">
                     <h2 className="mb-8 border-b border-[var(--c-border)] pb-4 font-display text-3xl font-bold">{d.product.related}</h2>
-                    <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-6">
                         {related.items.slice(0, 8).map((x) => (
                             <ProductCard key={x._id} item={x} locale={locale} />
                         ))}
@@ -319,9 +318,9 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
                 </section>
             )}
             {pairItems.length > 0 && (
-                <section className="mt-24">
+                <section className="reveal mt-24">
                     <h2 className="mb-8 border-b border-[var(--c-border)] pb-4 font-display text-3xl font-bold">{d.product.pairs}</h2>
-                    <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-6">
                         {pairItems.slice(0, 4).map((x) => (
                             <ProductCard key={x._id} item={x} locale={locale} />
                         ))}
