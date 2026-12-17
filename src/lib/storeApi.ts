@@ -1,6 +1,7 @@
 import 'server-only';
 import { headers } from 'next/headers';
 import { clientIpFrom } from './clientIp';
+import { serverReadHeaders } from './serverKey';
 import { storeUrl, type QueryValue } from './storeUrl';
 
 /**
@@ -32,7 +33,7 @@ export const storeGet = async <T>(
     path: string,
     query: Record<string, QueryValue> = {},
     { tags = [], revalidate = 300 }: { tags?: string[]; revalidate?: number } = {},
-): Promise<T> => read<T>(await fetch(storeUrl(path, query), { next: { tags, revalidate } }));
+): Promise<T> => read<T>(await fetch(storeUrl(path, query), { headers: serverReadHeaders(process.env.STORE_SERVER_KEY), next: { tags, revalidate } }));
 
 /**
  * The shopper behind this server, for POS-be's rate limits: their IP with the
