@@ -145,6 +145,10 @@ export const ar = {
         toFree: 'تبقّى {amount} للتوصيل المجاني',
         freeReached: 'طلبك يشمل التوصيل المجاني',
         updating: 'جارٍ تحديث المجموع…',
+        unavailable: 'لم يعد متوفراً',
+        removeUnavailable: 'أحد المنتجات لم يعد متوفراً، احذفه من السلة لتكمل الطلب.',
+        less: 'إنقاص الكمية',
+        more: 'زيادة الكمية',
     },
     order: {
         details: 'بيانات الطلب',

@@ -1,4 +1,6 @@
 import 'server-only';
+import { headers } from 'next/headers';
+import { clientIpFrom } from './clientIp';
 import { storeUrl, type QueryValue } from './storeUrl';
 
 /**
@@ -32,11 +34,23 @@ export const storeGet = async <T>(
     { tags = [], revalidate = 300 }: { tags?: string[]; revalidate?: number } = {},
 ): Promise<T> => read<T>(await fetch(storeUrl(path, query), { next: { tags, revalidate } }));
 
-export const storePost = async <T>(path: string, body: unknown, headers: Record<string, string> = {}): Promise<T> =>
+/**
+ * The shopper behind this server, for POS-be's rate limits: their IP with the
+ * shared key (POS-be utils/storefrontClientIp.js). Nothing when no key is set.
+ */
+const shopperHeaders = async (): Promise<Record<string, string>> => {
+    const key = process.env.STORE_SERVER_KEY;
+    if (!key) return {};
+    const h = await headers();
+    const ip = clientIpFrom({ 'x-forwarded-for': h.get('x-forwarded-for'), 'x-real-ip': h.get('x-real-ip') });
+    return ip ? { 'X-Storefront-Key': key, 'X-Storefront-Client-IP': ip } : {};
+};
+
+export const storePost = async <T>(path: string, body: unknown, extra: Record<string, string> = {}): Promise<T> =>
     read<T>(
         await fetch(storeUrl(path), {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', ...headers },
+            headers: { 'Content-Type': 'application/json', ...(await shopperHeaders()), ...extra },
             body: JSON.stringify(body),
             cache: 'no-store',
         }),

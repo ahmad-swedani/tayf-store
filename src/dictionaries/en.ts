@@ -147,6 +147,10 @@ export const en: Dict = {
         toFree: '{amount} more for free delivery',
         freeReached: 'Your order ships free',
         updating: 'Updating the total…',
+        unavailable: 'No longer available',
+        removeUnavailable: 'A product is no longer available — remove it from the bag to order.',
+        less: 'Decrease quantity',
+        more: 'Increase quantity',
     },
     order: {
         details: 'Order details',

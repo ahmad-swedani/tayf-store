@@ -10,6 +10,7 @@ import { CONCENTRATION, FAMILY, GENDER, OCCASION, SEASON, label } from '@/lib/pr
 import { nameOf, notifyText, productFaq, similarText, specRows } from '@/lib/productPage';
 import { getStore } from '@/lib/store';
 import { plainText, safeHtml } from '@/lib/richText';
+import { jsonLdScript } from '@/lib/jsonLd';
 import { StoreApiError, storeGet } from '@/lib/storeApi';
 import type { StoreProduct } from '@/lib/types';
 import { waLink } from '@/lib/whatsapp';
@@ -105,7 +106,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
 
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
             <nav aria-label="breadcrumb" className="mb-6 text-xs text-[var(--c-muted)]">
                 <Link href={l('')}>{d.common.home}</Link> / <Link href={l('/products')}>{d.nav.products}</Link>
                 {p.company?.slug && (

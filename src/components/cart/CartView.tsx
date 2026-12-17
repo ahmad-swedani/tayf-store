@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { quoteAction } from '@/app/actions';
 import { fill, type Dict } from '@/dictionaries';
 import { formatPrice } from '@/lib/format';
@@ -10,6 +10,7 @@ import { pick, type Locale } from '@/lib/i18n';
 import { toOrderItems } from '@/lib/cart';
 import { emptyOrderForm, validateOrderForm, type OrderForm } from '@/lib/orderForm';
 import type { CartQuote } from '@/lib/types';
+import { cleanError, pricedLines, unavailableId } from '@/lib/cartView';
 import { useCart } from './CartProvider';
 import { OrderFields } from './OrderFields';
 import { recallCustomer } from './customer';
@@ -29,6 +30,10 @@ export function CartView({ locale, d, freeOver, cliq }: { locale: Locale; d: Pic
     const [form, setForm] = useState<OrderForm>(emptyOrderForm);
     const { place, sending, error, setError } = usePlaceOrder(locale, clear);
     const itemsKey = JSON.stringify(toOrderItems(lines));
+    // The bag the last quote was asked for: a late answer to an older bag is
+    // dropped, never shown as the current total.
+    const latest = useRef(itemsKey);
+    latest.current = itemsKey;
 
     useEffect(() => setForm(recallCustomer()), []);
 
@@ -41,7 +46,14 @@ export function CartView({ locale, d, freeOver, cliq }: { locale: Locale; d: Pic
         }
         setQuoting(true);
         const timer = setTimeout(async () => {
-            const result = await quoteAction(items);
+            const askedFor = itemsKey;
+            let result: Awaited<ReturnType<typeof quoteAction>>;
+            try {
+                result = await quoteAction(items);
+            } catch {
+                result = { error: d.common.error };
+            }
+            if (askedFor !== latest.current) return;
             setQuoting(false);
             if ('error' in result) {
                 setQuote(null);
@@ -66,6 +78,9 @@ export function CartView({ locale, d, freeOver, cliq }: { locale: Locale; d: Pic
         );
 
     const toFree = freeOver != null && quote ? Math.max(0, freeOver - quote.total) : null;
+    // The server's prices per line once quoted; the line it refuses is marked.
+    const shown = pricedLines(lines, quote);
+    const refused = quoteError ? unavailableId(quoteError, lines.map((l) => l.productId)) : null;
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
         const problem = validateOrderForm(form);
@@ -78,8 +93,8 @@ export function CartView({ locale, d, freeOver, cliq }: { locale: Locale; d: Pic
             <section>
                 <h1 className="mb-6 font-display text-4xl font-bold">{d.cart.title}</h1>
                 <ul className="divide-y divide-[var(--c-border)] border-y border-[var(--c-border)]">
-                    {lines.map((line) => (
-                        <li key={line.productId} className="flex gap-4 py-4">
+                    {shown.map((line) => (
+                        <li key={line.productId} className={`flex gap-4 py-4 ${refused === line.productId ? 'rounded-md bg-red-50 px-3' : ''}`}>
                             <Link href={`/${locale}/products/${line.slug}`} className="relative h-24 w-20 shrink-0 overflow-hidden rounded-md bg-[var(--c-surface)]">
                                 <Image src={line.image} alt="" fill sizes="80px" className="object-contain p-1" />
                             </Link>
@@ -87,14 +102,15 @@ export function CartView({ locale, d, freeOver, cliq }: { locale: Locale; d: Pic
                                 <Link href={`/${locale}/products/${line.slug}`} className="font-display hover:text-[var(--c-accent)]">
                                     {pick(line.name, locale)}
                                 </Link>
-                                <span className="text-sm text-[var(--c-muted)]">{formatPrice(line.price, locale)}</span>
+                                <span className="text-sm text-[var(--c-muted)]">{formatPrice(line.unitPrice, locale)}</span>
+                                {refused === line.productId && <span className="text-sm text-red-700">{d.cart.unavailable}</span>}
                                 <div className="mt-auto flex items-center gap-3">
                                     <div className="flex items-center rounded-full border border-[var(--c-border)] text-sm">
-                                        <button type="button" onClick={() => setQuantity(line.productId, line.quantity - 1)} className="px-3 py-1" aria-label="-">
+                                        <button type="button" onClick={() => setQuantity(line.productId, line.quantity - 1)} className="px-3 py-1" aria-label={d.cart.less}>
                                             −
                                         </button>
                                         <span className="min-w-6 text-center tabular-nums">{line.quantity}</span>
-                                        <button type="button" onClick={() => setQuantity(line.productId, line.quantity + 1)} className="px-3 py-1" aria-label="+">
+                                        <button type="button" onClick={() => setQuantity(line.productId, line.quantity + 1)} className="px-3 py-1" aria-label={d.cart.more}>
                                             +
                                         </button>
                                     </div>
@@ -103,7 +119,7 @@ export function CartView({ locale, d, freeOver, cliq }: { locale: Locale; d: Pic
                                     </button>
                                 </div>
                             </div>
-                            <span className="font-bold">{formatPrice(line.price * line.quantity, locale)}</span>
+                            <span className="font-bold">{formatPrice(line.lineTotal, locale)}</span>
                         </li>
                     ))}
                 </ul>
@@ -113,7 +129,7 @@ export function CartView({ locale, d, freeOver, cliq }: { locale: Locale; d: Pic
                 <div className="rounded-md border border-[var(--c-border)] bg-[var(--c-surface)] p-5">
                     {quoteError ? (
                         <p role="alert" className="text-sm text-red-700">
-                            {quoteError}
+                            {refused ? d.cart.removeUnavailable : cleanError(quoteError)}
                         </p>
                     ) : (
                         <dl className={`flex flex-col gap-2 text-sm ${quoting ? 'opacity-60' : ''}`} aria-busy={quoting}>
