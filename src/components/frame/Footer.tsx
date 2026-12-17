@@ -36,6 +36,7 @@ export function Footer({ store, facets, locale }: { store: StoreInfo; facets: Fa
                     <Link href={l('/categories')}>{d.footer.categories}</Link>
                     <Link href={l('/quiz')}>{d.nav.quiz}</Link>
                     <Link href={l('/journal')}>{d.nav.journal}</Link>
+                    <Link href={l('/playlists')}>{d.nav.playlists}</Link>
                 </div>
                 <div className={col}>
                     <p className={head}>{d.footer.care}</p>

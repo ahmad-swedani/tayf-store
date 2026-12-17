@@ -13,6 +13,7 @@ export const en: Dict = {
         brands: 'Brands',
         categories: 'Categories',
         journal: 'Journal',
+        playlists: 'Perfume playlists',
         quiz: 'Scent Quiz',
         quizShort: 'Quiz',
         shop: 'Shop',

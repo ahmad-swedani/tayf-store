@@ -11,6 +11,7 @@ export const ar = {
         brands: 'الماركات',
         categories: 'التصنيفات',
         journal: 'المجلة',
+        playlists: 'قوائم العطور',
         quiz: 'اختبار العطر',
         quizShort: 'الاختبار',
         shop: 'تسوق',
