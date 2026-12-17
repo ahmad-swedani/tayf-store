@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { Locale } from '@/lib/i18n';
 import type { StoreProduct } from '@/lib/types';
+import { withoutMissing } from '@/lib/wishlist';
 import { useCart } from '@/components/cart/CartProvider';
 import { ProductCard } from '@/components/product/ProductCard';
 
@@ -13,7 +14,7 @@ import { ProductCard } from '@/components/product/ProductCard';
  * card takes it off this page at once.
  */
 export function WishlistView({ locale }: { locale: Locale }) {
-    const { wishlist, ready } = useCart();
+    const { wishlist, ready, updateWishes } = useCart();
     const ar = locale === 'ar';
     const [items, setItems] = useState<StoreProduct[]>([]);
     const [loaded, setLoaded] = useState<string[] | null>(null);
@@ -35,6 +36,9 @@ export function WishlistView({ locale }: { locale: Locale }) {
                 setItems(body.items);
                 setLoaded(ids);
                 setFailed(false);
+                // A perfume the store no longer shows is forgotten, so the header's count matches this page.
+                const found = body.items.map((i) => i._id);
+                if (found.length < ids.length) updateWishes((prev) => withoutMissing(prev, ids, found));
             })
             .catch(() => live && setFailed(true));
         return () => {

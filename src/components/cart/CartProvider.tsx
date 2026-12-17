@@ -21,6 +21,8 @@ interface CartApi {
     wishlist: string[];
     isWished: (productId: string) => boolean;
     toggleWish: (productId: string) => void;
+    /** Rewrites the wishlist from the one it holds now (the wishlist page forgetting hidden perfumes). */
+    updateWishes: (change: (prev: string[]) => string[]) => void;
 }
 
 const Ctx = createContext<CartApi | null>(null);
@@ -41,12 +43,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     // bag as it was at the last render.
     const current = useRef<CartLine[]>([]);
     const [wishlist, setWishlist] = useState<string[]>([]);
+    const wishes = useRef<string[]>([]);
     const [ready, setReady] = useState(false);
 
     useEffect(() => {
         current.current = readCart(localStorage.getItem(CART_KEY));
         setLines(current.current);
-        setWishlist(readIds(localStorage.getItem(WISH_KEY)));
+        wishes.current = readIds(localStorage.getItem(WISH_KEY));
+        setWishlist(wishes.current);
         setReady(true);
         // Another tab changed the bag: follow it.
         const onStorage = (e: StorageEvent) => {
@@ -54,7 +58,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 current.current = readCart(e.newValue);
                 setLines(current.current);
             }
-            if (e.key === WISH_KEY) setWishlist(readIds(e.newValue));
+            if (e.key === WISH_KEY) {
+                wishes.current = readIds(e.newValue);
+                setWishlist(wishes.current);
+            }
         };
         window.addEventListener('storage', onStorage);
         return () => window.removeEventListener('storage', onStorage);
@@ -65,6 +72,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         current.current = next;
         setLines(next);
         localStorage.setItem(CART_KEY, JSON.stringify(next));
+    }, []);
+
+    // The same for the wishlist: each change builds on the last one written.
+    const updateWishes = useCallback((change: (prev: string[]) => string[]) => {
+        const next = change(wishes.current);
+        wishes.current = next;
+        setWishlist(next);
+        localStorage.setItem(WISH_KEY, JSON.stringify(next));
     }, []);
 
     const api = useMemo<CartApi>(
@@ -78,13 +93,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             clear: () => update(() => []),
             wishlist,
             isWished: (id) => wishlist.includes(id),
-            toggleWish: (id) => {
-                const next = wishlist.includes(id) ? wishlist.filter((x) => x !== id) : [...wishlist, id];
-                setWishlist(next);
-                localStorage.setItem(WISH_KEY, JSON.stringify(next));
-            },
+            toggleWish: (id) => updateWishes((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])),
+            updateWishes,
         }),
-        [lines, wishlist, ready, update],
+        [lines, wishlist, ready, update, updateWishes],
     );
 
     return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

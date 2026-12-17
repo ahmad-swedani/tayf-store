@@ -1,30 +1,21 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { storeGet, StoreApiError } from '@/lib/storeApi';
-import type { StoreProduct } from '@/lib/types';
-
-const ID = /^[a-f0-9]{24}$/i;
-const MAX = 50;
+import type { ProductList } from '@/lib/types';
+import { inOrder, MAX_WISHES, parseIds } from '@/lib/wishlist';
 
 /**
  * The wishlist's perfumes: this browser keeps only their ids, and the page
- * asks for them here — fetched from the store server-side, one by one. A
- * perfume the store no longer shows (404) is left out; the order of `ids` is kept.
+ * asks for them here — ONE request to the store's list (`?ids=`), so a
+ * wishlist never spends more than one read of the budget this server shares
+ * with every page it renders. A perfume the store no longer shows is simply
+ * not in the answer; the order of `ids` is kept.
  */
 export async function GET(request: NextRequest) {
-    const ids = [...new Set((request.nextUrl.searchParams.get('ids') || '').split(','))].filter((id) => ID.test(id)).slice(0, MAX);
+    const ids = parseIds(request.nextUrl.searchParams.get('ids'));
+    if (!ids.length) return NextResponse.json({ items: [] });
     try {
-        const found = await Promise.all(
-            ids.map(async (id) => {
-                try {
-                    const { product } = await storeGet<{ product: StoreProduct }>(`/products/${id}`, {}, { tags: ['catalogue'] });
-                    return product;
-                } catch (e) {
-                    if (e instanceof StoreApiError && e.status === 404) return null;
-                    throw e;
-                }
-            }),
-        );
-        return NextResponse.json({ items: found.filter(Boolean) });
+        const list = await storeGet<ProductList>('/products', { ids: ids.join(','), limit: MAX_WISHES }, { tags: ['catalogue'] });
+        return NextResponse.json({ items: inOrder(list.items, ids) });
     } catch (e) {
         const status = e instanceof StoreApiError ? e.status : 502;
         return NextResponse.json({ error: (e as Error).message }, { status });
