@@ -165,6 +165,7 @@ export const ar = {
         openWhatsapp: 'افتح واتساب مرة أخرى',
         thanksText: 'أرسل رسالة الطلب على واتساب ليؤكدها فريقنا ويرتب التوصيل.',
         quickTitle: 'طلب سريع',
+        goods: 'قيمة المنتجات بعد الخصم',
     },
     common: {
         viewAll: 'عرض الكل',

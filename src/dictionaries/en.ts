@@ -167,6 +167,7 @@ export const en: Dict = {
         openWhatsapp: 'Open WhatsApp again',
         thanksText: 'Send the order message on WhatsApp so our team can confirm it and arrange delivery.',
         quickTitle: 'Quick order',
+        goods: 'Products after discounts',
     },
     common: {
         viewAll: 'View all',

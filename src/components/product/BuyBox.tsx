@@ -4,25 +4,33 @@ import { useState } from 'react';
 import { WhatsappIcon } from '@/components/icons';
 import { useCart } from '@/components/cart/CartProvider';
 import type { CartLine } from '@/lib/cart';
+import type { Dict } from '@/dictionaries';
+import { pick, type Locale } from '@/lib/i18n';
+import { QuickOrderSheet } from '@/components/cart/QuickOrderSheet';
 
 /**
- * Quantity, «أضف للسلة» and «اطلب عبر واتساب» (a link with the order
- * prefilled; Task 7 turns it into the quick-order sheet that saves the order).
+ * Quantity, «أضف للسلة» and «اطلب عبر واتساب»: the quick-order sheet, which
+ * saves the order in the POS and then opens WhatsApp.
  */
 export function BuyBox({
     line,
     max,
-    whatsappHref,
+    locale,
+    orderLabels,
+    cliq,
     labels,
 }: {
     line: Omit<CartLine, 'quantity'>;
     max: number;
-    whatsappHref: string | null;
+    locale: Locale;
+    orderLabels: Dict['order'];
+    cliq: boolean;
     labels: { quantity: string; add: string; added: string; whatsapp: string; hint: string };
 }) {
     const { add } = useCart();
     const [qty, setQty] = useState(1);
     const [added, setAdded] = useState(false);
+    const [sheet, setSheet] = useState(false);
     const top = Math.max(1, Math.min(max, 50));
 
     return (
@@ -52,13 +60,22 @@ export function BuyBox({
             >
                 {added ? labels.added : labels.add}
             </button>
-            {whatsappHref && (
-                <a href={whatsappHref} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-full border border-[var(--c-ink)] py-4">
-                    <WhatsappIcon />
-                    {labels.whatsapp}
-                </a>
-            )}
+            <button type="button" onClick={() => setSheet(true)} className="flex items-center justify-center gap-2 rounded-full border border-[var(--c-ink)] py-4">
+                <WhatsappIcon />
+                {labels.whatsapp}
+            </button>
             <p className="text-center text-xs text-[var(--c-muted)]">{labels.hint}</p>
+            {sheet && (
+                <QuickOrderSheet
+                    productId={line.productId}
+                    quantity={qty}
+                    title={pick(line.name, locale)}
+                    locale={locale}
+                    d={orderLabels}
+                    cliq={cliq}
+                    onClose={() => setSheet(false)}
+                />
+            )}
         </div>
     );
 }

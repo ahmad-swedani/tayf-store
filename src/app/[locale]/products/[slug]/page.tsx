@@ -7,7 +7,7 @@ import { formatNumber, formatPrice } from '@/lib/format';
 import { isLocale, pick, type Locale } from '@/lib/i18n';
 import { productImage, productImages } from '@/lib/images';
 import { CONCENTRATION, FAMILY, GENDER, OCCASION, SEASON, label } from '@/lib/productFacts';
-import { nameOf, notifyText, productFaq, similarText, specRows, whatsappOrderText } from '@/lib/productPage';
+import { nameOf, notifyText, productFaq, similarText, specRows } from '@/lib/productPage';
 import { getStore } from '@/lib/store';
 import { plainText, safeHtml } from '@/lib/richText';
 import { StoreApiError, storeGet } from '@/lib/storeApi';
@@ -165,7 +165,9 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
                                 maxOrderable: item.maxOrderable,
                             }}
                             max={item.maxOrderable ?? 50}
-                            whatsappHref={waLink(whatsapp, whatsappOrderText(item, 1, locale))}
+                            locale={locale}
+                            orderLabels={d.order}
+                            cliq={store.payment?.transferEnabled === true}
                             labels={{ quantity: d.product.quantity, add: d.product.addToCart, added: d.product.added, whatsapp: d.product.orderWhatsapp, hint: d.product.orderWhatsappHint }}
                         />
                     ) : (
