@@ -133,6 +133,7 @@ export const en: Dict = {
         showing: 'Showing {shown} of {total}',
         directory: 'Quick directory',
         empty: 'No products match these filters.',
+        emptyScope: 'Perfumes are coming here soon. Browse all products meanwhile.',
         apply: 'Show results',
     },
     cart: {

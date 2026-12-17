@@ -131,6 +131,7 @@ export const ar = {
         showing: 'عرض {shown} من {total}',
         directory: 'دليل سريع',
         empty: 'لا توجد منتجات بهذه الفلاتر.',
+        emptyScope: 'نضيف عطوراً هنا قريباً. تصفح كل المنتجات في الأثناء.',
         apply: 'عرض النتائج',
     },
     cart: {

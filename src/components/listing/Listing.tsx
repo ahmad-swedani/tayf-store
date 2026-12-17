@@ -31,7 +31,7 @@ export async function Listing({
     intro?: React.ReactNode;
     crumbs: { href: string; label: string }[];
 }) {
-    const { api } = listingQuery(raw, fixed);
+    const { api, active } = listingQuery(raw, fixed);
     const list = await storeGet<ProductList>('/products', api, { tags: ['catalogue'] });
     const d = t(locale);
     const f = list.facets;
@@ -126,7 +126,15 @@ export async function Listing({
                 </div>
                 <section>
                     {list.items.length === 0 ? (
-                        <p className="py-20 text-center text-[var(--c-muted)]">{d.listing.empty}</p>
+                        <p className="py-20 text-center text-[var(--c-muted)]">
+                            {Object.keys(active).length ? (
+                                d.listing.empty
+                            ) : (
+                                <Link href={`/${locale}/products`} className="underline underline-offset-4">
+                                    {d.listing.emptyScope}
+                                </Link>
+                            )}
+                        </p>
                     ) : (
                         <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
                             {list.items.map((item, i) => (
