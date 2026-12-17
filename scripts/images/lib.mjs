@@ -27,3 +27,15 @@ export const withImage = (images, slug) =>
     Object.fromEntries(
         Object.entries({ ...images, [slug]: `/products/${slug}.webp` }).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
     );
+
+/**
+ * Why a download is refused, or null: where it ENDED must be an allowed
+ * source too (fetch follows redirects), and it must be an image.
+ */
+export const refusedResponse = (res) => {
+    if (!allowedSource(res.url)) return 'source not allowed (after redirect)';
+    if (!res.ok) return `HTTP ${res.status}`;
+    const type = res.headers.get('content-type') || '';
+    if (!type.startsWith('image/')) return `not an image (${type})`;
+    return null;
+};

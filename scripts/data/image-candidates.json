@@ -50,11 +50,6 @@
   "source": "https://tripletraders.com/products/deema-sweet-eau-de-parfum-spray-by-jean-antoine-almas-perfumes-100ml-3-4oz"
  },
  {
-  "slug": "splash-ana-al-abiyedh",
-  "url": "https://cdn.shopify.com/s/files/1/0883/0350/1661/files/LESPARFUMSDEDUBAI_092df215-7f19-4513-b968-cd913f85a9cc.jpg?v=1756295693",
-  "source": "https://www.lesparfumsdedubai.fr/products/i-am-white-ana-al-abiyedh-deodorant-corporel-oriental-boise-et-vanille-200-ml-al-aqeeq"
- },
- {
   "slug": "deodorant-speed-stick-cool-fusion",
   "url": "https://cdn.shopify.com/s/files/1/0690/1081/7340/products/5943001100575.jpg?v=1681118751",
   "source": "https://mazenonline.com/products/deodorant-for-men-cool-fusion-regular"
@@ -718,5 +713,10 @@
   "slug": "deodorant-style-deo-scented",
   "notFound": true,
   "why": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "splash-ana-al-abiyedh",
+  "notFound": true,
+  "why": "الصورة الموجودة لبخاخ الجسم 200 مل من نفس الخط، لا للسبلاش"
  }
 ]

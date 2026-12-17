@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { allowedSource, needsImage, withImage } from './lib.mjs';
+import { allowedSource, needsImage, refusedResponse, withImage } from './lib.mjs';
 
 test('allowedSource: never Oscar, only https', () => {
     assert.equal(allowedSource('https://oscarfragrance.com/x.jpg'), false);
@@ -27,4 +27,13 @@ test('withImage adds the local picture and keeps the keys sorted', () => {
     const next = withImage({ zed: '/products/zed.webp', asad: '/products/asad.webp' }, 'musk');
     assert.deepEqual(Object.keys(next), ['asad', 'musk', 'zed']);
     assert.equal(next.musk, '/products/musk.webp');
+});
+
+test('refusedResponse: where the download ENDED counts, not only where it began', () => {
+    const res = (url, status = 200, type = 'image/jpeg') => ({ url, ok: status < 400, status, headers: { get: () => type } });
+    assert.equal(refusedResponse(res('https://lattafa.com/x.jpg')), null);
+    assert.equal(refusedResponse(res('https://cdn.oscarfragrance.com/x.jpg')), 'source not allowed (after redirect)');
+    assert.equal(refusedResponse(res('http://lattafa.com/x.jpg')), 'source not allowed (after redirect)');
+    assert.equal(refusedResponse(res('https://lattafa.com/x.jpg', 404)), 'HTTP 404');
+    assert.match(refusedResponse(res('https://lattafa.com/x', 200, 'text/html')), /^not an image/);
 });

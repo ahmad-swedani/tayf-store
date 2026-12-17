@@ -9,7 +9,7 @@
 // the reason, and no file is written for it.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { allowedSource, withImage } from './lib.mjs';
+import { allowedSource, refusedResponse, withImage } from './lib.mjs';
 
 const root = new URL('../../', import.meta.url);
 const at = (p) => new URL(p, root);
@@ -30,8 +30,8 @@ const tryOne = async ({ slug, url }) => {
     } catch (e) {
         return `download failed: ${e.message}`;
     }
-    if (!res.ok) return `HTTP ${res.status}`;
-    if (!(res.headers.get('content-type') || '').startsWith('image/')) return `not an image (${res.headers.get('content-type')})`;
+    const refused = refusedResponse(res);
+    if (refused) return refused;
     const buf = Buffer.from(await res.arrayBuffer());
     let meta;
     try {
