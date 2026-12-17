@@ -45,9 +45,11 @@ const tryOne = async ({ slug, url }) => {
 };
 
 const bySlug = new Map();
+const whyNot = new Map(); // what the search said when it found nothing
 for (const c of candidates) {
     if (!bySlug.has(c.slug)) bySlug.set(c.slug, []);
     if (c.url) bySlug.get(c.slug).push(c);
+    else if (c.why) whyNot.set(c.slug, c.why);
 }
 const notFound = [];
 let saved = 0;
@@ -65,7 +67,7 @@ for (const [slug, tries] of bySlug) {
         }
         reasons.push(why);
     }
-    if (!ok) notFound.push({ ...(worklist.get(slug) || { slug }), reason: reasons.join('؛ ') || 'لم تُوجد صورة موثوقة' });
+    if (!ok) notFound.push({ ...(worklist.get(slug) || { slug }), reason: reasons.join('؛ ') || whyNot.get(slug) || 'لم تُوجد صورة موثوقة' });
 }
 // A worklist product no candidate mentioned is not found either.
 for (const [slug, w] of worklist) if (!bySlug.has(slug) && !images[slug]) notFound.push({ ...w, reason: 'لم تُبحث' });

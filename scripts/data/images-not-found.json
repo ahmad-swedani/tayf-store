@@ -1,0 +1,891 @@
+[
+ {
+  "slug": "rolex-bracelet",
+  "nameAr": "اسوارة رولكس",
+  "nameEn": "Rolex bracelet",
+  "brand": "Accessories",
+  "reason": "إكسسوار (نسخة) — يصوّره المالك"
+ },
+ {
+  "slug": "watch-and-accessories-collection",
+  "nameAr": "بكج ساعة نسائي",
+  "nameEn": "Watch and accessories collection",
+  "brand": "Accessories",
+  "reason": "إكسسوار (نسخة) — يصوّره المالك"
+ },
+ {
+  "slug": "rolex-watch-copy",
+  "nameAr": "ساعة رولكس كوبي",
+  "nameEn": "Rolex watch copy",
+  "brand": "Accessories",
+  "reason": "إكسسوار (نسخة) — يصوّره المالك"
+ },
+ {
+  "slug": "accessories-for-women",
+  "nameAr": "بكج اكسسوارات نسائي",
+  "nameEn": "Accessories for women",
+  "brand": "Accessories",
+  "reason": "إكسسوار (نسخة) — يصوّره المالك"
+ },
+ {
+  "slug": "10-watches-box",
+  "nameAr": "بوكس عرض عشر ساعات",
+  "nameEn": "10 watches box",
+  "brand": "Accessories",
+  "reason": "إكسسوار (نسخة) — يصوّره المالك"
+ },
+ {
+  "slug": "bracelet-without-box",
+  "nameAr": "اسوارة بدون باكيت",
+  "nameEn": "Bracelet without box",
+  "brand": "Accessories",
+  "reason": "إكسسوار (نسخة) — يصوّره المالك"
+ },
+ {
+  "slug": "ab-watch",
+  "nameAr": "ساعة اي بي",
+  "nameEn": "AB watch",
+  "brand": "Accessories",
+  "reason": "إكسسوار (نسخة) — يصوّره المالك"
+ },
+ {
+  "slug": "wallet-collection-for-men",
+  "nameAr": "بكج محفظة رجالي",
+  "nameEn": "Wallet collection for men",
+  "brand": "Accessories",
+  "reason": "إكسسوار (نسخة) — يصوّره المالك"
+ },
+ {
+  "slug": "splash-musk-al-tahara",
+  "nameAr": "سبلاش مسك الطهارة",
+  "nameEn": "Splash musk al tahara",
+  "brand": "Al Aqeeq",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "deodorant-mousuf-brown",
+  "nameAr": "مزيل عرق موصوف بني",
+  "nameEn": "Deodorant mousuf brown",
+  "brand": "Al Aqeeq",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "deodorant-mashair-indigo",
+  "nameAr": "مزيل عرق مشاعر انديجو",
+  "nameEn": "Deodorant mashair indigo",
+  "brand": "Al Aqeeq",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "deodorant-hawas-ice",
+  "nameAr": "مزيل عرق هوس ايس",
+  "nameEn": "Deodorant hawas ice",
+  "brand": "Al Aqeeq",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "deodorant-al-sayaad",
+  "nameAr": "مزيل عرق الصياد",
+  "nameEn": "Deodorant al sayaad",
+  "brand": "Al Aqeeq",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "deodorant-gissah-vintage",
+  "nameAr": "مزيل عرق قصة فينتج",
+  "nameEn": "Deodorant gissah vintage",
+  "brand": "Al Aqeeq",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "deodorant-just-now-intense",
+  "nameAr": "مزيل عرق جست ناو انتنس",
+  "nameEn": "Deodorant just now intense",
+  "brand": "Al Aqeeq",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "deodorant-rose-paris",
+  "nameAr": "مزيل عرق روز باريس",
+  "nameEn": "Deodorant rose paris",
+  "brand": "Al Aqeeq",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "bakhoor-al-ather",
+  "nameAr": "بخور الاثير",
+  "nameEn": "Bakhoor al ather",
+  "brand": "Almas perfumes",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "bakhoor-oud-mabakhar",
+  "nameAr": "بخور عود مبخر",
+  "nameEn": "Bakhoor oud mabakhar",
+  "brand": "Almas perfumes",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "teeb-bakhoor",
+  "nameAr": "بخور طيب",
+  "nameEn": "Teeb bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no reliable listing found in searches for this exact product"
+ },
+ {
+  "slug": "abeer-bakhoor",
+  "nameAr": "بخور عبير",
+  "nameEn": "Abeer bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "layla-bakhoor",
+  "nameAr": "بخور ليلى",
+  "nameEn": "Layla bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no reliable listing found in searches for this exact product"
+ },
+ {
+  "slug": "hamsat",
+  "nameAr": "بخور همسات",
+  "nameEn": "Hamsat",
+  "brand": "Ansam al Khaleej",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "rooh-bakhoor",
+  "nameAr": "بخور روح",
+  "nameEn": "Rooh bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no reliable listing found in searches for this exact product"
+ },
+ {
+  "slug": "bakhoor-hams-al-teeb",
+  "nameAr": "بخور همس الطيب",
+  "nameEn": "Bakhoor hams al teeb",
+  "brand": "Ansam al Khaleej",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "bakhoor-teeb-al-rooh",
+  "nameAr": "بخور طيب الروح",
+  "nameEn": "Bakhoor teeb al rooh",
+  "brand": "Ansam al Khaleej",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "ser-al-oud-bakhoor",
+  "nameAr": "بخور سر العود",
+  "nameEn": "Ser al oud bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no reliable listing found in searches for this exact product"
+ },
+ {
+  "slug": "abaq-al-ward-bakhoor",
+  "nameAr": "بخور عبق الورد",
+  "nameEn": "Abaq al ward bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "haneen-al-oud-bakhoor",
+  "nameAr": "بخور حنين العود",
+  "nameEn": "Haneen al oud bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no reliable listing found in searches for this exact product"
+ },
+ {
+  "slug": "darahim-bakhoor",
+  "nameAr": "بخور دراهم",
+  "nameEn": "Darahim bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "naseemal-sultan",
+  "nameAr": "بخور نسيم السلطان",
+  "nameEn": "Naseemal sultan",
+  "brand": "Ansam al Khaleej",
+  "reason": "no reliable listing found in searches for this exact product"
+ },
+ {
+  "slug": "bara'a-bakhoor",
+  "nameAr": "بخور براءة",
+  "nameEn": "Bara'a bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "al-alami-bakhoor",
+  "nameAr": "بخور عيدان العالمي",
+  "nameEn": "Al alami bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "fakhamah-bakhoor",
+  "nameAr": "بخور عيدان فخامة",
+  "nameEn": "Fakhamah bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "mashhad-bakhoor",
+  "nameAr": "بخور عيدان مشهد",
+  "nameEn": "Mashhad bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no reliable listing found in searches for this exact product"
+ },
+ {
+  "slug": "raqi-bakhoor",
+  "nameAr": "بخور عيدان راقي",
+  "nameEn": "Raqi bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no reliable listing found in searches for this exact product"
+ },
+ {
+  "slug": "al-mustaqbal-bakhoor",
+  "nameAr": "بخور عيدان المستقبل",
+  "nameEn": "Al mustaqbal bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no online listing found for this exact product/brand line"
+ },
+ {
+  "slug": "roya-bakhoor",
+  "nameAr": "بخور عيدان رؤيا",
+  "nameEn": "Roya bakhoor",
+  "brand": "Ansam al Khaleej",
+  "reason": "no reliable listing found in searches for this exact product"
+ },
+ {
+  "slug": "ibisco-eagle",
+  "nameAr": "ايبسكو ايجل",
+  "nameEn": "Ibisco eagle",
+  "brand": "Eagle",
+  "reason": "no matching listing found in Eagle Perfumes reseller catalogue"
+ },
+ {
+  "slug": "o2-eagle",
+  "nameAr": "O2 ايجل",
+  "nameEn": "O2 eagle",
+  "brand": "Eagle",
+  "reason": "no matching listing found in Eagle Perfumes reseller catalogue"
+ },
+ {
+  "slug": "allied-eagle",
+  "nameAr": "الايد ايجل",
+  "nameEn": "Allied eagle",
+  "brand": "Eagle",
+  "reason": "no matching listing found in Eagle Perfumes reseller catalogue"
+ },
+ {
+  "slug": "sense-eagle",
+  "nameAr": "سينس ايجل",
+  "nameEn": "Sense eagle",
+  "brand": "Eagle",
+  "reason": "no matching listing found in Eagle Perfumes reseller catalogue"
+ },
+ {
+  "slug": "selfie-eagle",
+  "nameAr": "سيلفي ايجل",
+  "nameEn": "Selfie eagle",
+  "brand": "Eagle",
+  "reason": "no matching listing found in Eagle Perfumes reseller catalogue"
+ },
+ {
+  "slug": "le-sel-d'eagle",
+  "nameAr": "لي سيل دي ايجل",
+  "nameEn": "Le sel d'eagle",
+  "brand": "Eagle",
+  "reason": "no matching listing found in Eagle Perfumes reseller catalogue"
+ },
+ {
+  "slug": "fire-laquer",
+  "nameAr": "فاير لاكير ايجل",
+  "nameEn": "Fire laquer",
+  "brand": "Eagle",
+  "reason": "no matching listing found in Eagle Perfumes reseller catalogue"
+ },
+ {
+  "slug": "fascination-eagel",
+  "nameAr": "فاسينيشن ايجل",
+  "nameEn": "Fascination eagel",
+  "brand": "Eagle",
+  "reason": "no matching listing found in Eagle Perfumes reseller catalogue"
+ },
+ {
+  "slug": "eagle-body",
+  "nameAr": "ايجل بودي",
+  "nameEn": "Eagle body",
+  "brand": "Eagle",
+  "reason": "no matching listing found in Eagle Perfumes reseller catalogue"
+ },
+ {
+  "slug": "splash-on-the-horizon",
+  "nameAr": "سبلاش او ذا هورايزن",
+  "nameEn": "Splash on the horizon",
+  "brand": "Elitedi belleza",
+  "reason": "brand catalogue not found online"
+ },
+ {
+  "slug": "splash-thinking-of-you",
+  "nameAr": "سبلاش  ثنكينج اوف يو",
+  "nameEn": "Splash thinking of you",
+  "brand": "Elitedi belleza",
+  "reason": "no verifiable direct image URL found (search found no listings; one retailer page rate-limited)"
+ },
+ {
+  "slug": "splash-kiss-the-bride",
+  "nameAr": "سبلاش كيس ذا برايد",
+  "nameEn": "Splash kiss the bride",
+  "brand": "Elitedi belleza",
+  "reason": "brand catalogue not found online"
+ },
+ {
+  "slug": "splash-you-are-the-one",
+  "nameAr": "سبلاش يو ار ذا ون",
+  "nameEn": "Splash you are the one",
+  "brand": "Elitedi belleza",
+  "reason": "no verifiable direct image URL found (search found no listings; one retailer page rate-limited)"
+ },
+ {
+  "slug": "splash-magic-garden",
+  "nameAr": "سبلاش ماجيك جاردن",
+  "nameEn": "Splash magic garden",
+  "brand": "Elitedi belleza",
+  "reason": "brand catalogue not found online"
+ },
+ {
+  "slug": "splash-tied-the-knot",
+  "nameAr": "سبلاش تايد ذا نوت",
+  "nameEn": "Splash tied the knot",
+  "brand": "Elitedi belleza",
+  "reason": "no verifiable direct image URL found (search found no listings; one retailer page rate-limited)"
+ },
+ {
+  "slug": "solash-snowflakes-frosted",
+  "nameAr": "سبلاش سنوفليكس فروستد",
+  "nameEn": "Solash snowflakes frosted",
+  "brand": "Elitedi belleza",
+  "reason": "brand catalogue not found online"
+ },
+ {
+  "slug": "splash-create-your-future",
+  "nameAr": "سبلاش كرييت يور فيوتشر",
+  "nameEn": "Splash create your future",
+  "brand": "Elitedi belleza",
+  "reason": "brand catalogue not found online"
+ },
+ {
+  "slug": "splash-follow-your-dreams",
+  "nameAr": "سبلاش فولو يور دريمز",
+  "nameEn": "Splash follow your dreams",
+  "brand": "Elitedi belleza",
+  "reason": "brand catalogue not found online"
+ },
+ {
+  "slug": "splash-my-heart-will-follow-you",
+  "nameAr": "سبلاش ماي هارت ويل فولو يو",
+  "nameEn": "Splash my heart will follow you",
+  "brand": "Elitedi belleza",
+  "reason": "brand catalogue not found online"
+ },
+ {
+  "slug": "splash-gold-rush",
+  "nameAr": "سبلاش جولد رش",
+  "nameEn": "Splash gold rush",
+  "brand": "Elitedi belleza",
+  "reason": "brand catalogue not found online"
+ },
+ {
+  "slug": "splash-mystic-orchid",
+  "nameAr": "سبلاش مستك اوركيد",
+  "nameEn": "Splash mystic orchid",
+  "brand": "Elitedi belleza",
+  "reason": "brand catalogue not found online"
+ },
+ {
+  "slug": "splash-pull-me-over",
+  "nameAr": "سبلاش بل مي كلوزر",
+  "nameEn": "Splash pull me closer",
+  "brand": "Elitedi belleza",
+  "reason": "no verifiable direct image URL found (search found no listings; one retailer page rate-limited)"
+ },
+ {
+  "slug": "splash-wild-primrose",
+  "nameAr": "سبلاش وايلد برايمروز",
+  "nameEn": "Splash wild primrose",
+  "brand": "Elitedi belleza",
+  "reason": "no verifiable direct image URL found (search found no listings; one retailer page rate-limited)"
+ },
+ {
+  "slug": "deodorant-guilty-bliss",
+  "nameAr": "مزيل عرق جيلتي بليس",
+  "nameEn": "Deodorant guilty bliss",
+  "brand": "Parfum deluxe",
+  "reason": "Parfum de Luxe (Daspar) sold only on Faire/eBay (403); no accessible image"
+ },
+ {
+  "slug": "deodorant-aqua-pour-homme",
+  "nameAr": "مزيل عرق اكوا",
+  "nameEn": "Deodorant aqua pour homme",
+  "brand": "Parfum deluxe",
+  "reason": "Parfum de Luxe (Daspar) sold only on Faire/eBay (403); no accessible image"
+ },
+ {
+  "slug": "deodorant-la-vie",
+  "nameAr": "مزيل عرق لافي و انفايموس",
+  "nameEn": "Deodorant la vie and infamous",
+  "brand": "Parfum deluxe",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "deodorant-donna",
+  "nameAr": "مزيل عرق دونا",
+  "nameEn": "Deodorant donna",
+  "brand": "Parfum deluxe",
+  "reason": "Parfum de Luxe (Daspar) sold only on Faire/eBay (403); no accessible image"
+ },
+ {
+  "slug": "deodorant-french-crystal-la-belle",
+  "nameAr": "مزيل عرق فرنش كرستال لا بيللي",
+  "nameEn": "Deodorant french crystal la belle",
+  "brand": "Parfum deluxe",
+  "reason": "Parfum de Luxe (Daspar) sold only on Faire/eBay (403); no accessible image"
+ },
+ {
+  "slug": "deodorant-jetaime",
+  "nameAr": "مزيل عرق جيتايم",
+  "nameEn": "Deodorant jetaime",
+  "brand": "Parfum deluxe",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "deodorant-billionaire",
+  "nameAr": "مزيل عرق بليونير",
+  "nameEn": "Deodorant billionaire",
+  "brand": "Parfum deluxe",
+  "reason": "Parfum de Luxe (Daspar) sold only on Faire/eBay (403); no accessible image"
+ },
+ {
+  "slug": "deodorant-glow-in-rome",
+  "nameAr": "مزيل عرق جلو ان روم",
+  "nameEn": "Deodorant glow in rome",
+  "brand": "Parfum deluxe",
+  "reason": "Parfum de Luxe (Daspar) sold only on Faire/eBay (403); no accessible image"
+ },
+ {
+  "slug": "deodorant-rome-pour-homme",
+  "nameAr": "مزيل عرق روم بور هوم",
+  "nameEn": "Deodorant rome pour homme",
+  "brand": "Parfum deluxe",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "deodorant-mon-cherie",
+  "nameAr": "مزيل عرق مون شيري",
+  "nameEn": "Deodorant mon cherie",
+  "brand": "Parfum deluxe",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "deodorant-heroes",
+  "nameAr": "مزيل عرق هيرويس",
+  "nameEn": "Deodorant heroes",
+  "brand": "Parfum deluxe",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "deodorant-her-way",
+  "nameAr": "مزيل عرق هير واي",
+  "nameEn": "Deodorant her way",
+  "brand": "Parfum deluxe",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "deodorant-nomade",
+  "nameAr": "مزيل عرق نوماد",
+  "nameEn": "Deodorant nomade",
+  "brand": "Parfum deluxe",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "splash-hot-lips",
+  "nameAr": "سبلاش هوت ليبس",
+  "nameEn": "Splash hot lips",
+  "brand": "Boutique cosmetics",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "splash-tempting-island",
+  "nameAr": "سبلاش تمبتنج ايلاند",
+  "nameEn": "Splash tempting island",
+  "brand": "Boutique cosmetics",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "splash-the-dress-party",
+  "nameAr": "سبلاش ذا دريس بارتي",
+  "nameEn": "Splash the dress party",
+  "brand": "Boutique cosmetics",
+  "reason": "Al Aqeeq/Boutique item not found in any catalogue (searched Shopify stores, web)"
+ },
+ {
+  "slug": "aura-bloom",
+  "nameAr": "اورا بلوم",
+  "nameEn": "Aura bloom",
+  "brand": "Jean Antoine",
+  "reason": "only Jean Antoine \"Aura\" found, not Aura Bloom"
+ },
+ {
+  "slug": "watch-gemstar",
+  "nameAr": "ساعة جيمستار",
+  "nameEn": "Watch gemstar",
+  "brand": "Gemstar",
+  "reason": "no verifiable direct image URL found (search found no listings; one retailer page rate-limited)"
+ },
+ {
+  "slug": "mukhallat-nouf-bakhoor",
+  "nameAr": "بخور مخلط نوف",
+  "nameEn": "Mukhallat nouf bakhoor",
+  "brand": "Damas rose",
+  "reason": "brand \"Damas rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "lahfa-bakhoor",
+  "nameAr": "بخور لهفة",
+  "nameEn": "Lahfa bakhoor",
+  "brand": "Damas rose",
+  "reason": "brand \"Damas rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "black-oud-bakhoor",
+  "nameAr": "بخور بلاك عود",
+  "nameEn": "Black oud bakhoor",
+  "brand": "Damas rose",
+  "reason": "brand \"Damas rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "oud-abiyad-bakhoor",
+  "nameAr": "بخور عود ابيض",
+  "nameEn": "Oud abiyad bakhoor",
+  "brand": "Damas rose",
+  "reason": "brand \"Damas rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "oud-al-suyuf",
+  "nameAr": "بخور عود السيوف",
+  "nameEn": "Oud al suyuf",
+  "brand": "Damas rose",
+  "reason": "brand \"Damas rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "rawea-oud-bakhoor",
+  "nameAr": "بخور روعة العود",
+  "nameEn": "Rawea oud bakhoor",
+  "brand": "Damas rose",
+  "reason": "brand \"Damas rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "ishq-al-oud-bakhoor",
+  "nameAr": "بخور عشق العود",
+  "nameEn": "Ishq al oud bakhoor",
+  "brand": "Damas rose",
+  "reason": "brand \"Damas rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "rotana-reed-diffuser-vanilla",
+  "nameAr": "معطر عيدان فانيلا روتانا",
+  "nameEn": "Rotana reed diffuser vanilla",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "rotana-reed-diffuser-strawberry",
+  "nameAr": "معطر عيدان فراولة و ليمون روتانا",
+  "nameEn": "Rotana reed diffuser strawberry and lemon",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "rotana-reed-diffuser-gum",
+  "nameAr": "معطر عيدان علكة روتانا",
+  "nameEn": "Rotana reed diffuser gum",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "rotana-reed-diffuser-lavender",
+  "nameAr": "معطر عيدان لافندر روتانا",
+  "nameEn": "Rotana reed diffuser lavender",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "rotana-reed-diffuser-peach",
+  "nameAr": "معطر عيدان خوخ روتانا",
+  "nameEn": "Rotana reed diffuser peach",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "rotana-reed-diffuser-mango",
+  "nameAr": "معطر عيدان مانجا روتانا",
+  "nameEn": "Rotana reed diffuser mango",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "rotana-reed-diffuser-mix-berry",
+  "nameAr": "معطر عيدان مكس بيري روتانا",
+  "nameEn": "Rotana reed diffuser mix berry",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "splash-elixia",
+  "nameAr": "سبلاش الكسيا",
+  "nameEn": "Splash elixia",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "splash-zephyra",
+  "nameAr": "سبلاش زيفيرا",
+  "nameEn": "Splash zephyra",
+  "brand": "Rotana",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "splash-aromis",
+  "nameAr": "سبلاش اروميس",
+  "nameEn": "Splash aromis",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "splash-flourish",
+  "nameAr": "سبلاش فلوريش",
+  "nameEn": "Splash flourish",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "splash-vibrance",
+  "nameAr": "سبلاش فايبرنس",
+  "nameEn": "Splash vibrance",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "splash-bloom-fire",
+  "nameAr": "سبلاش بلوم فاير",
+  "nameEn": "Splash bloom fire",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "splash-perla",
+  "nameAr": "سبلاش بيرلا",
+  "nameEn": "Splash perla",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "splash-mystic-peony",
+  "nameAr": "سبلاش ميستك بيوني",
+  "nameEn": "Splash mystic peony",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "splash-sweet-drama",
+  "nameAr": "سبلاش سويت دراما",
+  "nameEn": "Splash sweet drama",
+  "brand": "Rotana",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "ristos-watch",
+  "nameAr": "ساعة ريستوس",
+  "nameEn": "Ristos watch",
+  "brand": "Ristos",
+  "reason": "no reliable listing of this exact product found in searches"
+ },
+ {
+  "slug": "deodorant-speed-stick-gel-power-of-nature",
+  "nameAr": "مزيل عرق جل سبيد ستيك باور اوف ناتشر",
+  "nameEn": "Deodorant speed stick gel power of nature",
+  "brand": "Speed stick",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "deodorant-style-deo-powder-fresh",
+  "nameAr": "مزيل عرق ستايل ديو باودر فريش",
+  "nameEn": "Deodorant style deo powder fresh",
+  "brand": "Style deo",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "deodorant-style-deo-caribbean-cool",
+  "nameAr": "مزيل عرق ستايل ديو كاريبيان كول",
+  "nameEn": "Deodorant style deo Caribbean cool",
+  "brand": "Style deo",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "deodorant-style-deo-scented",
+  "nameAr": "مزيل عرق ستايل ديو سينتيد",
+  "nameEn": "Deodorant style deo scented",
+  "brand": "Style deo",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "ehsaas-miss",
+  "nameAr": "احساس مس",
+  "nameEn": "Ehsaas miss",
+  "brand": "Shams Perfumes",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "carlotta-victory",
+  "nameAr": "بكج كارلوتا فيكتوري",
+  "nameEn": "Carlotta victory",
+  "brand": "UAE Perfumes",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "mousuf-vip",
+  "nameAr": "موصوف في اي بي",
+  "nameEn": "Mousuf VIP",
+  "brand": "UAE Perfumes",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "splash-gissah-vintage",
+  "nameAr": "سبلاش قصة فينتيج",
+  "nameEn": "Splash gissah vintage",
+  "brand": "UAE Perfumes",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "splash-gissah-sky-blue",
+  "nameAr": "سبلاش قصة سكاي بلو",
+  "nameEn": "Splash gissah sky blue",
+  "brand": "UAE Perfumes",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "proud-sunglasses",
+  "nameAr": "نظارات براود",
+  "nameEn": "Proud sunglasses",
+  "brand": "Vision Proud",
+  "reason": "no exact product image found with confidence in limited search"
+ },
+ {
+  "slug": "splash-musk-white",
+  "nameAr": "سبلاش مسك طهارة ابيض",
+  "nameEn": "Splash musk white",
+  "brand": "Classic rose",
+  "reason": "brand \"Classic rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "splash-musk-cherry",
+  "nameAr": "سبلاش مسك كرز",
+  "nameEn": "Splash musk cherry",
+  "brand": "Classic rose",
+  "reason": "brand \"Classic rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "splash-musk-powder",
+  "nameAr": "سبلاش مسك باودر",
+  "nameEn": "Splash musk powder",
+  "brand": "Classic rose",
+  "reason": "brand \"Classic rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "splash-musk-pomegranate",
+  "nameAr": "سبلاش مسك رمان",
+  "nameEn": "Splash musk pomegranate",
+  "brand": "Classic rose",
+  "reason": "brand \"Classic rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "splash-musk-berries",
+  "nameAr": "سبلاش مسك توت",
+  "nameEn": "Splash musk berries",
+  "brand": "Classic rose",
+  "reason": "brand \"Classic rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "splash-musk-vanilla",
+  "nameAr": "سبلاش مسك فانيلا",
+  "nameEn": "Splash musk vanilla",
+  "brand": "Classic rose",
+  "reason": "brand \"Classic rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "rahiq-bakhoor",
+  "nameAr": "بخور رحيق",
+  "nameEn": "Rahiq bakhoor",
+  "brand": "My rose",
+  "reason": "brand \"My rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "khawaater-bakhoor",
+  "nameAr": "بخور خواطر",
+  "nameEn": "Khawaater bakhoor",
+  "brand": "My rose",
+  "reason": "brand \"My rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "oud-salateen-bakhoor",
+  "nameAr": "بخور عود السلاطين",
+  "nameEn": "Oud salateen bakhoor",
+  "brand": "My rose",
+  "reason": "brand \"My rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "oud-super-bakhoor",
+  "nameAr": "بخور عود سوبر",
+  "nameEn": "Oud super bakhoor",
+  "brand": "My rose",
+  "reason": "brand \"My rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "hamsah-bakhoor",
+  "nameAr": "بخور همسة",
+  "nameEn": "Hamsah bakhoor",
+  "brand": "My rose",
+  "reason": "brand \"My rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "oud-makkah-bakhoor",
+  "nameAr": "بخور عود مكة",
+  "nameEn": "Oud makkah bakhoor",
+  "brand": "My rose",
+  "reason": "brand \"My rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "khanjar-omani-bakhoor",
+  "nameAr": "بخور خنجر عماني",
+  "nameEn": "Khanjar omani bakhoor",
+  "brand": "My rose",
+  "reason": "brand \"My rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "oud-zain-bakhoor",
+  "nameAr": "بخور عود زين",
+  "nameEn": "Oud zain bakhoor",
+  "brand": "My rose",
+  "reason": "brand \"My rose\" has no findable online catalogue (parked domain/no retailer listings); no confident match"
+ },
+ {
+  "slug": "splash-ana-al-abiyedh",
+  "nameAr": "سبلاش انا الابيض",
+  "nameEn": "Splash ana al abiyedh",
+  "brand": "Al Aqeeq",
+  "reason": "الصورة الموجودة لبخاخ الجسم 200 مل من نفس الخط، لا للسبلاش"
+ }
+]
