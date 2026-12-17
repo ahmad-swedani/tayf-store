@@ -9,18 +9,16 @@ import { OrderFields } from './OrderFields';
 import { recallCustomer } from './customer';
 import { usePlaceOrder } from './usePlaceOrder';
 
-/** «اطلب عبر واتساب» on a product: one perfume, the same form, saved like any order. */
+/** «اطلب عبر واتساب» on a product or a bundle: its perfumes, the same form, saved like any order. */
 export function QuickOrderSheet({
-    productId,
-    quantity,
+    items,
     title,
     locale,
     d,
     cliq,
     onClose,
 }: {
-    productId: string;
-    quantity: number;
+    items: { productId: string; quantity: number }[];
     title: string;
     locale: Locale;
     d: Dict['order'];
@@ -34,7 +32,7 @@ export function QuickOrderSheet({
         e.preventDefault();
         const problem = validateOrderForm(form);
         if (problem) return setError(problem);
-        place(form, [{ productId, quantity }]);
+        place(form, items);
     };
     return (
         <div role="dialog" aria-modal aria-label={d.quickTitle} className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--c-ink)]/50 sm:items-center" onClick={onClose}>
@@ -42,9 +40,7 @@ export function QuickOrderSheet({
                 <div className="mb-4 flex items-start justify-between gap-4">
                     <div>
                         <p className="font-display text-xl font-bold">{d.quickTitle}</p>
-                        <p className="text-sm text-[var(--c-muted)]">
-                            {title} × {quantity}
-                        </p>
+                        <p className="text-sm text-[var(--c-muted)]">{title}</p>
                     </div>
                     <button type="button" onClick={onClose} className="p-1" aria-label="×">
                         <CloseIcon />

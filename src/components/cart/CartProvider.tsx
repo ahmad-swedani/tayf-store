@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { addLine, count, readCart, removeLine, setQty, type CartLine } from '@/lib/cart';
 
 /**
@@ -36,23 +36,33 @@ const readIds = (json: string | null): string[] => {
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
     const [lines, setLines] = useState<CartLine[]>([]);
+    // The bag as last written, so several changes in one go (a bundle's
+    // perfumes added together) each build on the one before — not on the
+    // bag as it was at the last render.
+    const current = useRef<CartLine[]>([]);
     const [wishlist, setWishlist] = useState<string[]>([]);
     const [ready, setReady] = useState(false);
 
     useEffect(() => {
-        setLines(readCart(localStorage.getItem(CART_KEY)));
+        current.current = readCart(localStorage.getItem(CART_KEY));
+        setLines(current.current);
         setWishlist(readIds(localStorage.getItem(WISH_KEY)));
         setReady(true);
         // Another tab changed the bag: follow it.
         const onStorage = (e: StorageEvent) => {
-            if (e.key === CART_KEY) setLines(readCart(e.newValue));
+            if (e.key === CART_KEY) {
+                current.current = readCart(e.newValue);
+                setLines(current.current);
+            }
             if (e.key === WISH_KEY) setWishlist(readIds(e.newValue));
         };
         window.addEventListener('storage', onStorage);
         return () => window.removeEventListener('storage', onStorage);
     }, []);
 
-    const persist = useCallback((next: CartLine[]) => {
+    const update = useCallback((change: (prev: CartLine[]) => CartLine[]) => {
+        const next = change(current.current);
+        current.current = next;
         setLines(next);
         localStorage.setItem(CART_KEY, JSON.stringify(next));
     }, []);
@@ -62,10 +72,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             lines,
             count: count(lines),
             ready,
-            add: (line, qty = 1) => persist(addLine(lines, line, qty)),
-            setQuantity: (id, qty) => persist(setQty(lines, id, qty)),
-            remove: (id) => persist(removeLine(lines, id)),
-            clear: () => persist([]),
+            add: (line, qty = 1) => update((prev) => addLine(prev, line, qty)),
+            setQuantity: (id, qty) => update((prev) => setQty(prev, id, qty)),
+            remove: (id) => update((prev) => removeLine(prev, id)),
+            clear: () => update(() => []),
             wishlist,
             isWished: (id) => wishlist.includes(id),
             toggleWish: (id) => {
@@ -74,7 +84,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 localStorage.setItem(WISH_KEY, JSON.stringify(next));
             },
         }),
-        [lines, wishlist, ready, persist],
+        [lines, wishlist, ready, update],
     );
 
     return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

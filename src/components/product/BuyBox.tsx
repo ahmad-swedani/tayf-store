@@ -67,9 +67,8 @@ export function BuyBox({
             <p className="text-center text-xs text-[var(--c-muted)]">{labels.hint}</p>
             {sheet && (
                 <QuickOrderSheet
-                    productId={line.productId}
-                    quantity={qty}
-                    title={pick(line.name, locale)}
+                    items={[{ productId: line.productId, quantity: qty }]}
+                    title={`${pick(line.name, locale)} × ${qty}`}
                     locale={locale}
                     d={orderLabels}
                     cliq={cliq}
