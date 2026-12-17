@@ -37,3 +37,18 @@ test('refusedResponse: where the download ENDED counts, not only where it began'
     assert.equal(refusedResponse(res('https://lattafa.com/x.jpg', 404)), 'HTTP 404');
     assert.match(refusedResponse(res('https://lattafa.com/x', 200, 'text/html')), /^not an image/);
 });
+
+test('allowedSlug: only a worklist slug, only a safe file name', async () => {
+    const { allowedSlug } = await import('./lib.mjs');
+    const work = new Set(['asad', 'musk-al-layl']);
+    assert.equal(allowedSlug('asad', work), true);
+    assert.equal(allowedSlug('../../src/app/page', work), false);
+    assert.equal(allowedSlug('not-asked', work), false);
+    assert.equal(allowedSlug('Asad', new Set(['Asad'])), false, 'lower-case slugs only');
+});
+
+test('listAsMissing: a product that already has a picture is not listed as missing', async () => {
+    const { listAsMissing } = await import('./lib.mjs');
+    assert.equal(listAsMissing('asad', { asad: '/products/asad.webp' }), false);
+    assert.equal(listAsMissing('musk', {}), true);
+});

@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 import { t } from '@/dictionaries';
 import { isLocale, pick, type Locale } from '@/lib/i18n';
 import { FAMILY, GENDER, OCCASION, SEASON, label } from '@/lib/productFacts';
-import { resolveCategory, type Scope } from '@/lib/scopes';
-import { getStore } from '@/lib/store';
+import { categoryMeta, resolveCategory, type Scope } from '@/lib/scopes';
+import { getCatalogueFacets, getStore } from '@/lib/store';
 import { Listing } from '@/components/listing/Listing';
 import { categoryLines } from '@/content/categories';
 
@@ -19,7 +19,13 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/categori
     if (!isLocale(locale)) return {};
     const store = await getStore();
     const scope = resolveCategory(slug, store.categories);
-    return scope ? { title: titleOf(scope, store, locale) } : {};
+    if (!scope) return {};
+    const meta = categoryMeta(scope, await getCatalogueFacets());
+    return {
+        title: titleOf(scope, store, locale),
+        ...(meta.index ? {} : { robots: { index: false, follow: true } }),
+        ...(meta.canonical ? { alternates: { canonical: `/${locale}${meta.canonical}` } } : {}),
+    };
 }
 
 /** One way into the catalogue (an aisle, a family, a season, an occasion, a gender). */

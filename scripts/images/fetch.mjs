@@ -9,7 +9,7 @@
 // the reason, and no file is written for it.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { allowedSource, refusedResponse, withImage } from './lib.mjs';
+import { allowedSlug, allowedSource, listAsMissing, refusedResponse, withImage } from './lib.mjs';
 
 const root = new URL('../../', import.meta.url);
 const at = (p) => new URL(p, root);
@@ -47,6 +47,10 @@ const tryOne = async ({ slug, url }) => {
 const bySlug = new Map();
 const whyNot = new Map(); // what the search said when it found nothing
 for (const c of candidates) {
+    if (!allowedSlug(c.slug, new Set(worklist.keys()))) {
+        console.warn(`ignored: «${c.slug}» is not on the worklist`);
+        continue;
+    }
     if (!bySlug.has(c.slug)) bySlug.set(c.slug, []);
     if (c.url) bySlug.get(c.slug).push(c);
     else if (c.why) whyNot.set(c.slug, c.why);
@@ -67,7 +71,7 @@ for (const [slug, tries] of bySlug) {
         }
         reasons.push(why);
     }
-    if (!ok) notFound.push({ ...(worklist.get(slug) || { slug }), reason: reasons.join('؛ ') || whyNot.get(slug) || 'لم تُوجد صورة موثوقة' });
+    if (!ok && listAsMissing(slug, images)) notFound.push({ ...(worklist.get(slug) || { slug }), reason: reasons.join('؛ ') || whyNot.get(slug) || 'لم تُوجد صورة موثوقة' });
 }
 // A worklist product no candidate mentioned is not found either.
 for (const [slug, w] of worklist) if (!bySlug.has(slug) && !images[slug]) notFound.push({ ...w, reason: 'لم تُبحث' });

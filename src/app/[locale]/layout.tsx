@@ -26,7 +26,12 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     const { locale } = await params;
     if (!isLocale(locale)) return {};
     const d = t(locale);
-    return { title: { default: d.meta.title, template: `%s | ${locale === 'ar' ? 'طيف' : 'Tayf'}` }, description: d.meta.description };
+    return {
+        // Makes every canonical and alternate link absolute.
+        metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3005'),
+        title: { default: d.meta.title, template: `%s | ${locale === 'ar' ? 'طيف' : 'Tayf'}` },
+        description: d.meta.description,
+    };
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {

@@ -39,3 +39,9 @@ export const refusedResponse = (res) => {
     if (!type.startsWith('image/')) return `not an image (${type})`;
     return null;
 };
+
+/** A slug we asked about, safe as a file name: a candidate for anything else is ignored. */
+export const allowedSlug = (slug, worklistSlugs) => /^[a-z0-9][a-z0-9-]{0,120}$/.test(slug) && worklistSlugs.has(slug);
+
+/** A failed retry must not list a product that already has its picture. */
+export const listAsMissing = (slug, images) => !Object.hasOwn(images, slug);

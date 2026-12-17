@@ -69,7 +69,7 @@ export default async function ShopPage({ params }: PageProps<'/[locale]/shop'>) 
                             <tbody>
                                 {rows.flatMap((r) =>
                                     r.alternatives.map((p, i) => (
-                                        <tr key={p._id} id={i === 0 ? r.anchor : undefined} className="scroll-mt-28 border-t border-[var(--c-border)] target:bg-[var(--c-bg)]">
+                                        <tr key={p._id} id={i === 0 ? r.anchor : undefined} className="scroll-mt-28 border-t border-[var(--c-border)] target:bg-[color-mix(in_srgb,var(--c-accent)_14%,transparent)]">
                                             <td className="p-3 font-display">{i === 0 ? r.original : ''}</td>
                                             <td className="p-3 text-[var(--c-muted)]">{i === 0 ? r.house : ''}</td>
                                             <td className="p-3">

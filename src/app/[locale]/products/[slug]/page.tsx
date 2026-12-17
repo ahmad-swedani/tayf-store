@@ -193,7 +193,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
                     {specRows(item, locale).length > 0 && (
                         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[var(--c-border)] bg-[var(--c-border)] text-sm">
                             {specRows(item, locale).map((r) => (
-                                <div key={r.label} className="flex flex-col gap-1 bg-[var(--c-surface)] p-3">
+                                <div key={r.label} className="flex flex-col gap-1 bg-[var(--c-surface)] p-3 [&:last-child:nth-child(odd)]:col-span-2">
                                     <dt className="text-xs text-[var(--c-muted)]">{r.label}</dt>
                                     <dd>{r.value}</dd>
                                 </div>

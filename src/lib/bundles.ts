@@ -30,5 +30,13 @@ export const bundleToLines = (bundle: Bundle, localImages: Record<string, string
         quantity: 1,
         maxOrderable: p.maxOrderable,
     }));
-    return { lines, skipped: bundle.products.length - orderable.length, canAdd: lines.length >= 2 };
+    // Addable only when enough are in stock for the bundle's smallest tier.
+    const smallest = Math.min(...bundle.tiers.map((t) => t.count).filter((c) => c > 0), Infinity);
+    return { lines, skipped: bundle.products.length - orderable.length, canAdd: lines.length >= 2 && lines.length >= smallest };
+};
+
+/** «n of its perfumes are sold out», agreeing with n in both languages. */
+export const soldOutLine = (n: number, locale: Locale): string => {
+    if (locale === 'ar') return n === 1 ? 'عطر واحد من الباقة غير متوفر حالياً.' : `${formatNumber(n, locale)} من عطور الباقة غير متوفرة حالياً.`;
+    return n === 1 ? '1 of its perfumes is sold out for now.' : `${n} of its perfumes are sold out for now.`;
 };

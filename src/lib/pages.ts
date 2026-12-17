@@ -11,7 +11,8 @@ const factsOf = (store: StoreFacts, locale: Locale): Record<string, string | nul
     const freeOver = store.delivery?.freeOver;
     return {
         deliveryFee: fee == null ? null : fee > 0 ? formatPrice(fee, locale) : locale === 'ar' ? 'مجاني' : 'free',
-        freeOver: freeOver ? formatPrice(freeOver, locale) : null,
+        // When delivery is free for everyone, a free-delivery threshold says nothing.
+        freeOver: freeOver && fee !== 0 ? formatPrice(freeOver, locale) : null,
         whatsapp: store.whatsapp || contact.whatsapp || null,
         address: contact.address || null,
         hours: contact.hours || null,

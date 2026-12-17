@@ -32,7 +32,7 @@ test('specRows: only the facts the product has, with their names', () => {
 test('productFaq: a question for each thing the product says, none for what it does not', () => {
     const bare = productFaq(product(), 'ar');
     assert.equal(bare.length, 1, 'only the price');
-    assert.match(bare[0].a, /١٥٫٠٠ د\.أ/);
+    assert.match(bare[0].a, /١٥٫٠٠\u00a0د\.أ/);
     const full = productFaq(
         product({
             inspiredBy: { name: 'Aventus', house: 'Creed' },

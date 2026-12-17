@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { fill, t } from '@/dictionaries';
-import { formatNumber, formatPrice } from '@/lib/format';
+import { t } from '@/dictionaries';
+import { formatPrice } from '@/lib/format';
 import { isLocale, pick, type Locale } from '@/lib/i18n';
-import { bundleToLines, tierText } from '@/lib/bundles';
+import { bundleToLines, soldOutLine, tierText } from '@/lib/bundles';
 import { productImage } from '@/lib/images';
 import { getStore } from '@/lib/store';
 import { storeGet } from '@/lib/storeApi';
@@ -57,7 +57,7 @@ export default async function OffersPage({ params }: PageProps<'/[locale]/offers
                                     </ul>
                                     {skipped > 0 && (
                                         <p className="text-xs text-[var(--c-muted)]">
-                                            {fill(ar ? '{n} من عطور الباقة غير متوفر حالياً.' : '{n} of its perfumes are sold out for now.', { n: formatNumber(skipped, locale) })}
+                                            {soldOutLine(skipped, locale)}
                                         </p>
                                     )}
                                     <BundleActions

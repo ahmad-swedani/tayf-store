@@ -10,9 +10,13 @@ import type { ProductList, StoreProduct } from '@/lib/types';
 import { ProductCard } from '@/components/product/ProductCard';
 import { Quiz } from '@/components/quiz/Quiz';
 
-export async function generateMetadata({ params }: PageProps<'/[locale]/quiz'>): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<'/[locale]/quiz'>): Promise<Metadata> {
     const { locale } = await params;
-    return isLocale(locale) ? { title: t(locale).nav.quiz } : {};
+    if (!isLocale(locale)) return {};
+    const a = (await searchParams).a;
+    // A result URL is one of thousands of answer sets: not for search engines.
+    const result = isComplete(decodeAnswers(typeof a === 'string' ? a : null));
+    return { title: t(locale).nav.quiz, ...(result ? { robots: { index: false, follow: true } } : {}) };
 }
 
 /** Three in-stock perfumes for these params; none when the store can't answer. */
