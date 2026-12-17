@@ -11,9 +11,9 @@ export type Scope = { kind: 'category' | 'family' | 'season' | 'occasion' | 'gen
 export const resolveCategory = (slug: string, storeCategories: Pick<Category, 'slug'>[]): Scope | null => {
     if (!slug) return null;
     if (storeCategories.some((c) => c.slug === slug)) return { kind: 'category', value: slug, query: { category: slug } };
-    if (FAMILY[slug]) return { kind: 'family', value: slug, query: { family: slug } };
-    if (SEASON[slug]) return { kind: 'season', value: slug, query: { season: slug } };
-    if (OCCASION[slug]) return { kind: 'occasion', value: slug, query: { occasion: slug } };
-    if (GENDER[slug]) return { kind: 'gender', value: slug, query: { gender: slug } };
+    if (Object.hasOwn(FAMILY, slug)) return { kind: 'family', value: slug, query: { family: slug } };
+    if (Object.hasOwn(SEASON, slug)) return { kind: 'season', value: slug, query: { season: slug } };
+    if (Object.hasOwn(OCCASION, slug)) return { kind: 'occasion', value: slug, query: { occasion: slug } };
+    if (Object.hasOwn(GENDER, slug)) return { kind: 'gender', value: slug, query: { gender: slug } };
     return null;
 };

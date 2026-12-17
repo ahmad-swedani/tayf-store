@@ -46,7 +46,7 @@ export default async function CategoriesPage({ params }: PageProps<'/[locale]/ca
                                             <span className="font-display text-xl">{c.name}</span>
                                             <span className="text-xs text-[var(--c-muted)]">{fill(d.listing.count, { count: formatNumber(c.count, locale) })}</span>
                                         </span>
-                                        {categoryLines[c.slug] && <span className="text-sm text-[var(--c-muted)]">{pick(categoryLines[c.slug], locale)}</span>}
+                                        {Object.hasOwn(categoryLines, c.slug) && <span className="text-sm text-[var(--c-muted)]">{pick(categoryLines[c.slug], locale)}</span>}
                                     </Link>
                                 </li>
                             ))}

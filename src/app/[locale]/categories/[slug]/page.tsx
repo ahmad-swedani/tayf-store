@@ -38,7 +38,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<'
             raw={await searchParams}
             fixed={scope.query}
             title={title}
-            intro={categoryLines[slug] ? pick(categoryLines[slug], locale) : undefined}
+            intro={Object.hasOwn(categoryLines, slug) ? pick(categoryLines[slug], locale) : undefined}
             crumbs={[
                 { href: `/${locale}/categories`, label: d.nav.categories },
                 { href: `/${locale}/categories/${slug}`, label: title },

@@ -29,3 +29,9 @@ test('anything else is no category', () => {
     assert.equal(resolveCategory('xyz', storeCategories), null);
     assert.equal(resolveCategory('', storeCategories), null);
 });
+
+test('names every object has are not categories — /categories/constructor is a 404', () => {
+    for (const slug of ['constructor', 'toString', '__proto__', 'valueOf', 'hasOwnProperty']) {
+        assert.equal(resolveCategory(slug, []), null, slug);
+    }
+});
