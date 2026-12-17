@@ -1,0 +1,144 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { fill, t } from '@/dictionaries';
+import { formatNumber, formatPrice } from '@/lib/format';
+import { isLocale, pick, type Locale } from '@/lib/i18n';
+import { listingQuery } from '@/lib/listing';
+import { CONCENTRATION, FAMILY, GENDER, OCCASION, SEASON, label } from '@/lib/productFacts';
+import { storeGet } from '@/lib/storeApi';
+import type { ProductList } from '@/lib/types';
+import { ProductCard } from '@/components/product/ProductCard';
+import { Filters, SortSelect, type FilterGroup } from '@/components/listing/Filters';
+import { LoadMore } from '@/components/listing/LoadMore';
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/products'>): Promise<Metadata> {
+    const { locale } = await params;
+    if (!isLocale(locale)) return {};
+    return { title: t(locale).listing.allTitle };
+}
+
+export default async function ProductsPage({ params, searchParams }: PageProps<'/[locale]/products'>) {
+    const { locale } = await params;
+    if (!isLocale(locale)) notFound();
+    const raw = await searchParams;
+    const { api } = listingQuery(raw);
+    const list = await storeGet<ProductList>('/products', api, { tags: ['catalogue'] });
+    const d = t(locale);
+    const f = list.facets;
+
+    const facts = (key: string, title: string, rows: { value: string; count: number }[] | undefined, table: Record<string, { ar: string; en: string }>) => ({
+        key,
+        title,
+        options: (rows || []).map((r) => ({ value: r.value, label: label(table, r.value, locale), count: formatNumber(r.count, locale) })),
+    });
+    const groups: FilterGroup[] = f
+        ? [
+              {
+                  key: 'gender',
+                  title: d.listing.gender,
+                  options: (['men', 'women', 'unisex'] as const).filter((g) => f.genders[g] > 0).map((g) => ({ value: g, label: label(GENDER, g, locale), count: formatNumber(f.genders[g], locale) })),
+              },
+              facts('family', d.listing.families, f.families, FAMILY),
+              {
+                  key: 'company',
+                  title: d.listing.brand,
+                  options: f.companies.filter((c) => c.slug).map((c) => ({ value: c.slug as string, label: pick(c.name, locale), count: formatNumber(c.count, locale) })),
+              },
+              { key: 'accord', title: d.listing.accords, options: f.accords.map((a) => ({ value: a.slug, label: pick(a.name, locale), count: formatNumber(a.count, locale), color: a.color })) },
+              facts('season', d.listing.seasons, f.seasons, SEASON),
+              facts('occasion', d.listing.occasions, f.occasions, OCCASION),
+              facts('concentration', d.listing.concentrations, f.concentrations, CONCENTRATION),
+          ]
+        : [];
+
+    // The same query, minus the page, for «تحميل المزيد».
+    const query = new URLSearchParams(Object.entries(raw).flatMap(([k, v]) => (k === 'page' || v === undefined ? [] : [[k, Array.isArray(v) ? v.join(',') : v]])));
+    const search = typeof raw.search === 'string' ? raw.search : '';
+
+    return (
+        <main className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+            <nav aria-label="breadcrumb" className="mb-6 text-xs text-[var(--c-muted)]">
+                <Link href={`/${locale}`}>{d.common.home}</Link> / <span>{d.nav.products}</span>
+            </nav>
+            <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <h1 className="font-display text-4xl font-bold">{search ? `«${search}»` : d.listing.allTitle}</h1>
+                    <p className="mt-2 text-sm text-[var(--c-muted)]">{fill(d.listing.count, { count: formatNumber(list.total, locale) })}</p>
+                </div>
+                <div className="flex items-center gap-3">
+                    <Filters
+                        mode="sheet"
+                        groups={groups}
+                        flags={[
+                            { key: 'inStock', label: d.listing.inStockOnly },
+                            { key: 'onSale', label: d.listing.onSaleOnly },
+                        ]}
+                        labels={{ filters: d.listing.filters, clear: d.listing.clear, apply: d.listing.apply, close: d.nav.close }}
+                    />
+                    <SortSelect
+                        label={d.listing.sort}
+                        options={[
+                            { value: 'default', label: d.listing.sortDefault },
+                            { value: 'newest', label: d.listing.sortNewest },
+                            { value: 'price-asc', label: d.listing.sortPriceAsc },
+                            { value: 'price-desc', label: d.listing.sortPriceDesc },
+                        ]}
+                    />
+                </div>
+            </header>
+
+            <div className="lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
+                {/* The desktop rail; the phone's sheet is opened by the button above. */}
+                <div className="hidden lg:block">
+                    <Filters
+                        mode="rail"
+                        groups={groups}
+                        flags={[
+                            { key: 'inStock', label: d.listing.inStockOnly },
+                            { key: 'onSale', label: d.listing.onSaleOnly },
+                        ]}
+                        labels={{ filters: d.listing.filters, clear: d.listing.clear, apply: d.listing.apply, close: d.nav.close }}
+                    />
+                </div>
+                <section>
+                    {list.items.length === 0 ? (
+                        <p className="py-20 text-center text-[var(--c-muted)]">{d.listing.empty}</p>
+                    ) : (
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
+                            {list.items.map((item, i) => (
+                                <ProductCard key={item._id} item={item} locale={locale as Locale} priority={i < 4} />
+                            ))}
+                        </div>
+                    )}
+                    <LoadMore
+                        key={query.toString()}
+                        query={query.toString()}
+                        shown={list.items.length}
+                        total={list.total}
+                        locale={locale}
+                        labels={{ loadMore: d.listing.loadMore, showing: d.listing.showing, error: d.common.error }}
+                    />
+                </section>
+            </div>
+
+            {list.items.length > 0 && (
+                <section className="mt-20 border-t border-[var(--c-border)] pt-10">
+                    <h2 className="mb-4 font-display text-xl">{d.listing.directory}</h2>
+                    <ul className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                        {list.items.map((item) => (
+                            <li key={item._id} className="flex justify-between gap-3 border-b border-dotted border-[var(--c-border)] pb-1">
+                                <Link href={`/${locale}/products/${item.product.slug || item._id}`} className="hover:text-[var(--c-accent)]">
+                                    {pick(item.displayName?.ar ? item.displayName : item.product.name, locale)}
+                                </Link>
+                                <span className="shrink-0 text-[var(--c-muted)]">
+                                    {item.inStock ? formatPrice(item.currentPrice, locale) : d.product.soldOut}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+        </main>
+    );
+}
