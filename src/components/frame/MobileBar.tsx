@@ -7,6 +7,13 @@ import { switchLocalePath, type Locale } from '@/lib/i18n';
 import { BagIcon, CloseIcon, GridIcon, HomeIcon, MenuIcon, SparkIcon } from '@/components/icons';
 import { useCart } from '@/components/cart/CartProvider';
 
+/** A plain click opens the side cart; a modified click (new tab, new window) still opens the bag page. */
+const openingDrawer = (e: React.MouseEvent, open: () => void) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    open();
+};
+
 /** The phone's bottom bar: home, shop, quiz, bag, and the full menu. */
 export function MobileBar({
     locale,
@@ -18,7 +25,7 @@ export function MobileBar({
     menu: { href: string; label: string }[];
 }) {
     const switchHref = switchLocalePath(usePathname() || `/${locale}`, locale === 'ar' ? 'en' : 'ar');
-    const { count, ready } = useCart();
+    const { count, ready, openDrawer } = useCart();
     const [open, setOpen] = useState(false);
     const item = 'flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px]';
     return (
@@ -36,7 +43,7 @@ export function MobileBar({
                     <SparkIcon />
                     {labels.quiz}
                 </Link>
-                <Link href={`/${locale}/cart`} className={`${item} relative`}>
+                <Link href={`/${locale}/cart`} aria-haspopup="dialog" data-bag-target onClick={(e) => openingDrawer(e, openDrawer)} className={`${item} relative`}>
                     <BagIcon />
                     {labels.bag}
                     {ready && count > 0 && (

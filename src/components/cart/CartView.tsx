@@ -2,19 +2,18 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
-import { quoteAction } from '@/app/actions';
+import { useEffect, useState } from 'react';
 import { fill, type Dict } from '@/dictionaries';
 import { formatPrice } from '@/lib/format';
 import { pick, type Locale } from '@/lib/i18n';
 import { toOrderItems } from '@/lib/cart';
 import { emptyOrderForm, validateOrderForm, type OrderForm } from '@/lib/orderForm';
-import type { CartQuote } from '@/lib/types';
 import { cleanError, pricedLines, unavailableId } from '@/lib/cartView';
 import { useCart } from './CartProvider';
 import { OrderFields } from './OrderFields';
 import { recallCustomer } from './customer';
 import { usePlaceOrder } from './usePlaceOrder';
+import { useCartQuote } from './useCartQuote';
 import { WhatsappIcon } from '@/components/icons';
 
 /**
@@ -24,47 +23,11 @@ import { WhatsappIcon } from '@/components/icons';
  */
 export function CartView({ locale, d, freeOver, cliq }: { locale: Locale; d: Pick<Dict, 'cart' | 'order' | 'common'>; freeOver: number | null; cliq: boolean }) {
     const { lines, setQuantity, remove, clear, ready } = useCart();
-    const [quote, setQuote] = useState<CartQuote | null>(null);
-    const [quoteError, setQuoteError] = useState('');
-    const [quoting, setQuoting] = useState(false);
+    const { quote, quoteError, quoting } = useCartQuote(d.common.error);
     const [form, setForm] = useState<OrderForm>(emptyOrderForm);
     const { place, sending, error, setError } = usePlaceOrder(locale, clear);
-    const itemsKey = JSON.stringify(toOrderItems(lines));
-    // The bag the last quote was asked for: a late answer to an older bag is
-    // dropped, never shown as the current total.
-    const latest = useRef(itemsKey);
-    latest.current = itemsKey;
 
     useEffect(() => setForm(recallCustomer()), []);
-
-    useEffect(() => {
-        if (!ready) return;
-        const items = JSON.parse(itemsKey);
-        if (!items.length) {
-            setQuote(null);
-            return;
-        }
-        setQuoting(true);
-        const timer = setTimeout(async () => {
-            const askedFor = itemsKey;
-            let result: Awaited<ReturnType<typeof quoteAction>>;
-            try {
-                result = await quoteAction(items);
-            } catch {
-                result = { error: d.common.error };
-            }
-            if (askedFor !== latest.current) return;
-            setQuoting(false);
-            if ('error' in result) {
-                setQuote(null);
-                setQuoteError(result.error);
-            } else {
-                setQuote(result);
-                setQuoteError('');
-            }
-        }, 350);
-        return () => clearTimeout(timer);
-    }, [itemsKey, ready]);
 
     if (ready && lines.length === 0)
         return (
@@ -168,7 +131,7 @@ export function CartView({ locale, d, freeOver, cliq }: { locale: Locale; d: Pic
                     )}
                 </div>
 
-                <form onSubmit={submit} noValidate className="flex flex-col gap-4 rounded-md border border-[var(--c-border)] p-5">
+                <form id="order" onSubmit={submit} noValidate className="flex scroll-mt-24 flex-col gap-4 rounded-md border border-[var(--c-border)] p-5">
                     <h2 className="font-display text-xl font-bold">{d.order.details}</h2>
                     <OrderFields value={form} onChange={setForm} error={error} cliq={cliq} locale={locale} d={d.order} />
                     <button type="submit" disabled={sending || !!quoteError} className="flex items-center justify-center gap-2 rounded-full bg-[var(--c-ink)] py-4 text-[var(--c-bg)] disabled:opacity-50">

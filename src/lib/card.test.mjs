@@ -45,3 +45,8 @@ test('cartLineOf: the shop display name wins, and an item with no slug is linked
 test('cartLineOf: a picture kept in the repo is used when the store has none', () => {
     assert.equal(cartLineOf(item(), { khamrah: '/products/khamrah.webp' }).image, '/products/khamrah.webp');
 });
+
+test('cartLineOf: the house goes with the line, for the side cart to show above the name', () => {
+    const line = cartLineOf(item({ product: { _id: 'p1', slug: 'khamrah', name: { ar: 'خمرة' }, company: { _id: 'c1', name: { ar: 'لطافة', en: 'Lattafa' } } } }), {});
+    assert.deepEqual(line.brand, { ar: 'لطافة', en: 'Lattafa' });
+});

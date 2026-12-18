@@ -13,6 +13,8 @@ export interface CartLine {
     image: string;
     quantity: number;
     maxOrderable?: number;
+    /** The house, shown above the name in the side cart (lines added before it existed have none). */
+    brand?: Localized;
 }
 
 export const MAX_LINE = 50;

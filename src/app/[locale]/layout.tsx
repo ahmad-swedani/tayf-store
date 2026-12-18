@@ -6,6 +6,7 @@ import { t } from '@/dictionaries';
 import { getCatalogueFacets, getStore } from '@/lib/store';
 import { themeVars } from '@/lib/theme';
 import { CartProvider } from '@/components/cart/CartProvider';
+import { CartDrawer } from '@/components/cart/CartDrawer';
 import { AnnouncementBar } from '@/components/frame/AnnouncementBar';
 import { Header } from '@/components/frame/Header';
 import { Footer } from '@/components/frame/Footer';
@@ -53,6 +54,42 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
                         locale={locale}
                         labels={{ home: d.nav.home, shop: d.nav.shop, quiz: d.nav.quizShort, bag: d.nav.bag, menu: d.nav.menu, close: d.nav.close, language: d.nav.language }}
                         menu={navItems(d)}
+                    />
+                    <CartDrawer
+                        locale={locale}
+                        freeOver={store.delivery?.freeOver ?? null}
+                        labels={{
+                            eyebrow: d.cart.eyebrow,
+                            title: d.cart.title,
+                            describe: d.cart.describe,
+                            close: d.nav.close,
+                            empty: d.cart.empty,
+                            emptyText: d.cart.emptyText,
+                            continue: d.cart.continue,
+                            browse: d.cart.browse,
+                            allPerfumes: d.cart.allPerfumes,
+                            brands: d.nav.brands,
+                            categories: d.nav.categories,
+                            less: d.cart.less,
+                            more: d.cart.more,
+                            remove: d.cart.remove,
+                            unavailable: d.cart.unavailable,
+                            removeUnavailable: d.cart.removeUnavailable,
+                            addForFree: d.cart.addForFree,
+                            add: d.cart.add,
+                            added: d.product.added,
+                            freeDelivery: d.cart.freeDelivery,
+                            remaining: d.cart.remaining,
+                            freeReached: d.cart.freeReached,
+                            subtotal: d.cart.subtotal,
+                            bundleDiscount: d.cart.bundleDiscount,
+                            delivery: d.cart.delivery,
+                            free: d.cart.free,
+                            total: d.cart.total,
+                            checkout: d.cart.checkout,
+                            viewCart: d.cart.viewCart,
+                            error: d.common.error,
+                        }}
                     />
                 </CartProvider>
             </body>

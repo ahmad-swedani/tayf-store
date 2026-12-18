@@ -15,4 +15,5 @@ export const cartLineOf = (item: StoreProduct, localImages: Record<string, strin
     price: item.currentPrice,
     image: productImage(item, 'thumb', localImages),
     maxOrderable: item.maxOrderable,
+    ...(item.product.company?.name?.ar ? { brand: item.product.company.name } : {}),
 });

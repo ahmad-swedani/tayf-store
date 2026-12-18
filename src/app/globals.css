@@ -161,3 +161,37 @@ body {
 .rich b {
     color: var(--c-ink);
 }
+
+/* The quick view (a card's eye): the page dims and blurs, the panel rises in. Closing is instant, as Oscar's. */
+.quick-view::backdrop {
+    background: rgb(0 0 0 / 0.6);
+}
+@media (min-width: 768px) {
+    .quick-view::backdrop {
+        backdrop-filter: blur(12px);
+    }
+}
+@keyframes qv-fade {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes qv-rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .quick-view::backdrop {
+        animation: qv-fade 0.24s ease-out;
+    }
+    .quick-view-panel {
+        animation: qv-rise 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+}
+
+/* The side cart draws its own dim (it fades with the slide and follows a swipe), so the dialog's own backdrop stays clear. */
+.cart-drawer::backdrop {
+    background: transparent;
+}

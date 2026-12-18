@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { BagIcon, CheckIcon } from '@/components/icons';
 import { useCart } from '@/components/cart/CartProvider';
 import type { CartLine } from '@/lib/cart';
+import { flyToBag } from '@/lib/flyToBag';
 
-/** The round bag button at the foot of a card: one bottle into the bag, with a moment's tick. */
+/** The round bag button at the foot of a card: one bottle into the bag, flying there from the picture, with a moment's tick. */
 export function CardAddButton({ line, label, added }: { line: Omit<CartLine, 'quantity'>; label: string; added: string }) {
     const { add } = useCart();
     const [done, setDone] = useState(false);
@@ -14,8 +15,9 @@ export function CardAddButton({ line, label, added }: { line: Omit<CartLine, 'qu
             type="button"
             aria-label={done ? added : label}
             title={done ? added : label}
-            onClick={() => {
+            onClick={(e) => {
                 add({ ...line, quantity: 1 }, 1);
+                flyToBag(e.currentTarget.closest('article')?.querySelector('.pedestal img'));
                 setDone(true);
                 setTimeout(() => setDone(false), 1600);
             }}

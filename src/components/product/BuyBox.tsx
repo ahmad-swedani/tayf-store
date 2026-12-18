@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { WhatsappIcon } from '@/components/icons';
 import { useCart } from '@/components/cart/CartProvider';
 import type { CartLine } from '@/lib/cart';
+import { flyToBag } from '@/lib/flyToBag';
 import type { Dict } from '@/dictionaries';
 import { pick, type Locale } from '@/lib/i18n';
 import { QuickOrderSheet } from '@/components/cart/QuickOrderSheet';
@@ -51,8 +52,9 @@ export function BuyBox({
             </div>
             <button
                 type="button"
-                onClick={() => {
+                onClick={(e) => {
                     add({ ...line, quantity: qty }, qty);
+                    flyToBag(document.querySelector('[data-fly-source]'), e.currentTarget);
                     setAdded(true);
                     setTimeout(() => setAdded(false), 2000);
                 }}

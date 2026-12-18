@@ -23,6 +23,10 @@ interface CartApi {
     toggleWish: (productId: string) => void;
     /** Rewrites the wishlist from the one it holds now (the wishlist page forgetting hidden perfumes). */
     updateWishes: (change: (prev: string[]) => string[]) => void;
+    /** The side cart (Oscar's drawer), opened from the header's bag and the phone's bottom bar. */
+    drawerOpen: boolean;
+    openDrawer: () => void;
+    closeDrawer: () => void;
 }
 
 const Ctx = createContext<CartApi | null>(null);
@@ -45,6 +49,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const [wishlist, setWishlist] = useState<string[]>([]);
     const wishes = useRef<string[]>([]);
     const [ready, setReady] = useState(false);
+    const [drawerOpen, setDrawerOpen] = useState(false);
 
     useEffect(() => {
         current.current = readCart(localStorage.getItem(CART_KEY));
@@ -95,8 +100,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             isWished: (id) => wishlist.includes(id),
             toggleWish: (id) => updateWishes((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])),
             updateWishes,
+            drawerOpen,
+            openDrawer: () => setDrawerOpen(true),
+            closeDrawer: () => setDrawerOpen(false),
         }),
-        [lines, wishlist, ready, update, updateWishes],
+        [lines, wishlist, ready, update, updateWishes, drawerOpen],
     );
 
     return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

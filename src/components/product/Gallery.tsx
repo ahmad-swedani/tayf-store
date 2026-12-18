@@ -16,6 +16,7 @@ export function Gallery({ images, alt, locale, zoomLabel }: { images: string[]; 
                 type="button"
                 onClick={() => setZoom(true)}
                 aria-label={zoomLabel}
+                data-fly-source
                 className="relative aspect-square w-full cursor-zoom-in overflow-hidden rounded-md border border-[var(--c-border)] bg-[var(--c-surface)]"
             >
                 <Image src={current} alt={alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain p-8" />

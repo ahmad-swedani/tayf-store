@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { listingQuery } from '@/lib/listing';
+import { listingQuery, PAGE_SIZE } from '@/lib/listing';
 import { storeGet, StoreApiError } from '@/lib/storeApi';
 import type { ProductList } from '@/lib/types';
 
@@ -12,6 +12,9 @@ export async function GET(request: NextRequest) {
     const raw = Object.fromEntries(request.nextUrl.searchParams.entries());
     const { api } = listingQuery(raw);
     delete api.facets;
+    // A short list (the side cart's free-delivery suggestions) asks for fewer than a page.
+    const limit = Number(raw.limit);
+    if (Number.isInteger(limit) && limit >= 1 && limit < PAGE_SIZE) api.limit = limit;
     try {
         const list = await storeGet<ProductList>('/products', api, { tags: ['catalogue'] });
         return NextResponse.json({ items: list.items, hasMore: list.hasMore, total: list.total });

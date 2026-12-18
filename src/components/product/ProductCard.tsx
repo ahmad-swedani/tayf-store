@@ -9,6 +9,8 @@ import type { StoreProduct } from '@/lib/types';
 import localImages from '@/content/images.json';
 import { WishButton } from './WishButton';
 import { CardAddButton } from './CardAddButton';
+import { QuickViewButton } from './QuickView';
+import { quickViewOf } from '@/lib/quickView';
 
 const images = localImages as Record<string, string>;
 
@@ -62,8 +64,21 @@ export function ProductCard({ item, locale, priority = false }: { item: StorePro
                 </Link>
                 <span aria-hidden className="pointer-events-none absolute inset-2 z-[2] rounded-xl ring-1 ring-inset ring-black/[0.04] transition-[box-shadow] duration-500 group-hover:ring-[color-mix(in_srgb,var(--c-accent)_35%,transparent)]" />
                 <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-1/4 bg-gradient-to-t from-black/[0.06] to-transparent" />
-                <div className="absolute start-2 top-2 z-10">
+                <div className="absolute start-2 top-2 z-10 flex flex-col gap-1">
                     <WishButton productId={item._id} label={d.nav.wishlist} />
+                    <QuickViewButton
+                        view={quickViewOf(item, locale, images, { ml: d.product.ml, sillage: d.product.sillage, longevity: d.product.longevity })}
+                        labels={{
+                            open: d.product.quickView,
+                            close: d.nav.close,
+                            inspiredBy: d.product.inspiredBy,
+                            compare: d.product.compare,
+                            addToCart: d.product.addToCart,
+                            added: d.product.added,
+                            details: d.product.viewDetails,
+                            soldOut: d.product.soldOut,
+                        }}
+                    />
                 </div>
                 <div className="absolute end-2 top-2 z-10 flex flex-col items-end gap-1 text-[11px] font-medium">
                     {!item.inStock && <span className="rounded-full bg-[var(--c-ink)] px-2 py-0.5 text-[var(--c-bg)]">{d.product.soldOut}</span>}
