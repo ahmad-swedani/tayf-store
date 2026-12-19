@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { t } from '@/dictionaries';
 import { formatPrice } from '@/lib/format';
 import { pick, type Locale } from '@/lib/i18n';
-import { productImage } from '@/lib/images';
+import { cardPictures } from '@/lib/images';
 import { cartLineOf, meterLevel } from '@/lib/card';
 import type { StoreProduct } from '@/lib/types';
 import localImages from '@/content/images.json';
 import { WishButton } from './WishButton';
+import { CardPictures } from './CardPictures';
 import { CardAddButton } from './CardAddButton';
 import { QuickViewButton } from './QuickView';
 import { quickViewOf } from '@/lib/quickView';
@@ -34,7 +35,8 @@ function Meter({ label, level }: { label: string; level: number }) {
 /**
  * A perfume in a grid, built as Oscar's: a framed card on a soft pedestal
  * that lifts on hover, the bottle easing larger, the wishlist heart on the
- * picture, a longevity and sillage read on hover, then the house, the name,
+ * picture (swiped through on a phone when there are several), a longevity
+ * and sillage read on hover, then the house, the name,
  * what it is inspired by, and the price with a one-tap bag button.
  */
 export function ProductCard({ item, locale, priority = false }: { item: StoreProduct; locale: Locale; priority?: boolean }) {
@@ -42,7 +44,6 @@ export function ProductCard({ item, locale, priority = false }: { item: StorePro
     const p = item.product;
     const name = pick(item.displayName?.ar ? item.displayName : p.name, locale);
     const href = `/${locale}/products/${p.slug || item._id}`;
-    const cover = productImage(item, 'card', images);
     const onSale = typeof item.originalPrice === 'number' && item.currentPrice < item.originalPrice;
     const brand = p.company ? pick(p.company.name, locale) : '';
     const inspired = p.inspiredBy?.name;
@@ -52,16 +53,7 @@ export function ProductCard({ item, locale, priority = false }: { item: StorePro
     return (
         <article className="group relative flex flex-col overflow-hidden rounded-xl border border-[color-mix(in_srgb,var(--c-border)_70%,transparent)] bg-[var(--c-surface)] shadow-xs transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--c-accent)_55%,transparent)] hover:shadow-lg active:translate-y-0 active:shadow-xs sm:rounded-2xl">
             <div className="pedestal relative aspect-square w-full overflow-hidden rounded-t-xl sm:rounded-t-2xl">
-                <Link href={href} aria-label={name} className="relative block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--c-accent)]">
-                    <Image
-                        src={cover}
-                        alt={name}
-                        fill
-                        sizes="(min-width: 1280px) 20vw, (min-width: 768px) 30vw, 50vw"
-                        priority={priority}
-                        className="object-contain p-2 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                </Link>
+                <CardPictures pictures={cardPictures(item, images)} name={name} href={href} sizes="(min-width: 1280px) 20vw, (min-width: 768px) 30vw, 50vw" priority={priority} />
                 <span aria-hidden className="pointer-events-none absolute inset-2 z-[2] rounded-xl ring-1 ring-inset ring-black/[0.04] transition-[box-shadow] duration-500 group-hover:ring-[color-mix(in_srgb,var(--c-accent)_35%,transparent)]" />
                 <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-1/4 bg-gradient-to-t from-black/[0.06] to-transparent" />
                 <div className="absolute start-2 top-2 z-10 flex flex-col gap-1">

@@ -290,3 +290,22 @@ body {
             0 0;
     }
 }
+
+/* A card's pictures (CardPictures): swiped through on a phone or any touch
+   screen, the bar hidden since the dots say where you are. With a mouse on a
+   wide screen the card shows its cover alone, as it always did. */
+.card-track {
+    scrollbar-width: none;
+}
+.card-track::-webkit-scrollbar {
+    display: none;
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    .card-track {
+        overflow-x: hidden;
+        scroll-snap-type: none;
+    }
+    .card-dots {
+        display: none;
+    }
+}

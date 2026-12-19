@@ -17,7 +17,9 @@ export function CardAddButton({ line, label, added }: { line: Omit<CartLine, 'qu
             title={done ? added : label}
             onClick={(e) => {
                 add({ ...line, quantity: 1 }, 1);
-                flyToBag(e.currentTarget.closest('article')?.querySelector('.pedestal img'));
+                // The picture in view: the one a phone swiped to, else the cover.
+                const card = e.currentTarget.closest('article');
+                flyToBag(card?.querySelector('.pedestal [data-current] img') || card?.querySelector('.pedestal img'));
                 setDone(true);
                 setTimeout(() => setDone(false), 1600);
             }}

@@ -17,3 +17,13 @@ export const cartLineOf = (item: StoreProduct, localImages: Record<string, strin
     maxOrderable: item.maxOrderable,
     ...(item.product.company?.name?.ar ? { brand: item.product.company.name } : {}),
 });
+
+/**
+ * Which of a card's `count` pictures is in view, from the track's scroll
+ * position and its width. In a right-to-left page the browser counts the
+ * scroll below zero, so the distance is what counts.
+ */
+export const slideAt = (scrollLeft: number, width: number, count: number): number => {
+    if (width <= 0 || count <= 0) return 0;
+    return Math.min(count - 1, Math.max(0, Math.round(Math.abs(scrollLeft) / width)));
+};
