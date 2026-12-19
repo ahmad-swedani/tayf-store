@@ -36,7 +36,7 @@ export function QuickOrderSheet({
     };
     return (
         <div role="dialog" aria-modal aria-label={d.quickTitle} className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--c-ink)]/50 sm:items-center" onClick={onClose}>
-            <form onSubmit={submit} noValidate onClick={(e) => e.stopPropagation()} className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-xl bg-[var(--c-bg)] p-6 sm:rounded-xl">
+            <form onSubmit={submit} noValidate onClick={(e) => e.stopPropagation()} className="scroll-pane max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-xl bg-[var(--c-bg)] p-6 sm:rounded-xl">
                 <div className="mb-4 flex items-start justify-between gap-4">
                     <div>
                         <p className="font-display text-xl font-bold">{d.quickTitle}</p>

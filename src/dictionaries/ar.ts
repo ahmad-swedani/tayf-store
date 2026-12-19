@@ -135,6 +135,10 @@ export const ar = {
         empty: 'لا توجد منتجات بهذه الفلاتر.',
         emptyScope: 'نضيف عطوراً هنا قريباً. تصفح كل المنتجات في هذه الأثناء.',
         apply: 'عرض النتائج',
+        filterSearch: 'ابحث في {group}',
+        filterNoMatch: 'لا شيء يطابق «{query}»',
+        filterMatches: '{count} نتيجة',
+        filterClearSearch: 'مسح البحث',
     },
     cart: {
         eyebrow: 'مختاراتك',

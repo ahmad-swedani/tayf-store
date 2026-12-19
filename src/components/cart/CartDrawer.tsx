@@ -211,7 +211,7 @@ function Drawer({ locale, labels, freeOver, onClosed }: { locale: Locale; labels
                     {labels.describe}
                 </p>
 
-                <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-5">
+                <div className="scroll-pane flex-1 overflow-y-auto overscroll-contain px-6 py-5">
                     {lines.length === 0 ? (
                         <div className="flex h-full flex-col items-center justify-center text-center">
                             <span className="pedestal mb-5 inline-flex h-20 w-20 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--c-accent)_25%,transparent)] shadow-sm">

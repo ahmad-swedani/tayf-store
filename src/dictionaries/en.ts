@@ -137,6 +137,10 @@ export const en: Dict = {
         empty: 'No products match these filters.',
         emptyScope: 'Perfumes are coming here soon. Browse all products meanwhile.',
         apply: 'Show results',
+        filterSearch: 'Search {group}',
+        filterNoMatch: 'Nothing matches “{query}”',
+        filterMatches: '{count} results',
+        filterClearSearch: 'Clear search',
     },
     cart: {
         eyebrow: 'Your selection',

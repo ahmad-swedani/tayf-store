@@ -36,6 +36,8 @@ export async function Listing({
     const d = t(locale);
     const f = list.facets;
 
+    // A brand or accord is found by its name in either language.
+    const also = (name: { ar?: string; en?: string } | undefined): string[] => [name?.ar, name?.en].filter((n): n is string => !!n);
     const facts = (key: string, title: string, rows: { value: string; count: number }[] | undefined, table: Record<string, { ar: string; en: string }>) => ({
         key,
         title,
@@ -52,9 +54,9 @@ export async function Listing({
               {
                   key: 'company',
                   title: d.listing.brand,
-                  options: f.companies.filter((c) => c.slug).map((c) => ({ value: c.slug as string, label: pick(c.name, locale), count: formatNumber(c.count, locale) })),
+                  options: f.companies.filter((c) => c.slug).map((c) => ({ value: c.slug as string, label: pick(c.name, locale), keywords: also(c.name), count: formatNumber(c.count, locale) })),
               },
-              { key: 'accord', title: d.listing.accords, options: f.accords.map((a) => ({ value: a.slug, label: pick(a.name, locale), count: formatNumber(a.count, locale), color: a.color })) },
+              { key: 'accord', title: d.listing.accords, options: f.accords.map((a) => ({ value: a.slug, label: pick(a.name, locale), keywords: also(a.name), count: formatNumber(a.count, locale), color: a.color })) },
               facts('season', d.listing.seasons, f.seasons, SEASON),
               facts('occasion', d.listing.occasions, f.occasions, OCCASION),
               facts('concentration', d.listing.concentrations, f.concentrations, CONCENTRATION),
@@ -97,7 +99,7 @@ export async function Listing({
                             { key: 'inStock', label: d.listing.inStockOnly },
                             { key: 'onSale', label: d.listing.onSaleOnly },
                         ]}
-                        labels={{ filters: d.listing.filters, clear: d.listing.clear, apply: d.listing.apply, close: d.nav.close }}
+                        labels={{ filters: d.listing.filters, clear: d.listing.clear, apply: d.listing.apply, close: d.nav.close, search: d.listing.filterSearch, noMatch: d.listing.filterNoMatch, matches: d.listing.filterMatches, clearSearch: d.listing.filterClearSearch }}
                     />
                     <SortSelect
                         label={d.listing.sort}
@@ -121,7 +123,7 @@ export async function Listing({
                             { key: 'inStock', label: d.listing.inStockOnly },
                             { key: 'onSale', label: d.listing.onSaleOnly },
                         ]}
-                        labels={{ filters: d.listing.filters, clear: d.listing.clear, apply: d.listing.apply, close: d.nav.close }}
+                        labels={{ filters: d.listing.filters, clear: d.listing.clear, apply: d.listing.apply, close: d.nav.close, search: d.listing.filterSearch, noMatch: d.listing.filterNoMatch, matches: d.listing.filterMatches, clearSearch: d.listing.filterClearSearch }}
                     />
                 </div>
                 <section>

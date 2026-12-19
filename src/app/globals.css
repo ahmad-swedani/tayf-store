@@ -195,3 +195,98 @@ body {
 .cart-drawer::backdrop {
     background: transparent;
 }
+
+/* ---- Scrolling panes inside the page --------------------------------------
+   The filter lists, the side cart, the quick view: a slim rounded bar in the
+   shop's ink instead of the system's grey track with arrows. It stays visible
+   (it tells the visitor there is more) and darkens while the pane is pointed
+   at or holds the focus. Chrome, Edge and Safari draw it from their own
+   pseudo-elements, which leave the arrows out; Chrome would keep them if the
+   standard properties were set too, so those go only to Firefox. */
+.scroll-pane {
+    --pane-thumb: color-mix(in srgb, var(--c-ink) 20%, transparent);
+    --pane-thumb-on: color-mix(in srgb, var(--c-ink) 38%, transparent);
+    --pane-thumb-held: color-mix(in srgb, var(--c-ink) 55%, transparent);
+}
+.scroll-pane::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+.scroll-pane::-webkit-scrollbar-track,
+.scroll-pane::-webkit-scrollbar-corner {
+    background: transparent;
+}
+/* 6px seen, the full 10px to grab: the clear border is part of the target. */
+.scroll-pane::-webkit-scrollbar-thumb {
+    background: var(--pane-thumb) padding-box;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    min-height: 32px;
+}
+.scroll-pane:hover::-webkit-scrollbar-thumb,
+.scroll-pane:focus-within::-webkit-scrollbar-thumb {
+    background-color: var(--pane-thumb-on);
+}
+.scroll-pane::-webkit-scrollbar-thumb:hover,
+.scroll-pane::-webkit-scrollbar-thumb:active {
+    background-color: var(--pane-thumb-held);
+}
+@supports not selector(::-webkit-scrollbar) {
+    .scroll-pane {
+        scrollbar-width: thin;
+        scrollbar-color: var(--pane-thumb) transparent;
+    }
+    .scroll-pane:hover,
+    .scroll-pane:focus-within {
+        scrollbar-color: var(--pane-thumb-on) transparent;
+    }
+}
+
+/* A short list that scrolls inside the filters: the edge where more rows wait
+   fades out, so a cut row reads as «there is more»; at the top only once it
+   has been scrolled, at the bottom until the end is reached. The bar itself
+   is left out of the fade. A row reached by the keyboard is scrolled clear
+   of the fade. Browsers without scroll-linked animation show no fade. */
+@property --fade-start {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fade-end {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@keyframes pane-fade {
+    0% {
+        --fade-start: 0px;
+        --fade-end: 1.75rem;
+    }
+    10% {
+        --fade-start: 1.75rem;
+    }
+    90% {
+        --fade-end: 1.75rem;
+    }
+    100% {
+        --fade-start: 1.75rem;
+        --fade-end: 0px;
+    }
+}
+.scroll-fade {
+    scroll-padding-block: 1.75rem;
+}
+@supports (animation-timeline: scroll()) {
+    .scroll-fade {
+        mask:
+            linear-gradient(#000 0 0) right top / 14px 100% no-repeat,
+            linear-gradient(to bottom, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent) 0 0 / 100% 100% no-repeat;
+        animation: pane-fade linear both;
+        animation-timeline: scroll(self);
+    }
+    [dir='rtl'] .scroll-fade {
+        mask-position:
+            left top,
+            0 0;
+    }
+}

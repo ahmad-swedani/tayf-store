@@ -80,3 +80,40 @@ export const toggleFilter = (params: URLSearchParams, key: string, value: string
     else next.delete(key);
     return next;
 };
+
+/** A filter list this long gets a search box above it. */
+export const SEARCH_FROM = 10;
+
+/**
+ * Text as the filter search compares it: lower case, the Arabic letter forms
+ * a shopper may type either way made one (أ إ آ ٱ → ا, ة → ه, ى → ي, ؤ → و,
+ * ئ → ي), short vowels and tatweel dropped, and dashes, dots and runs of
+ * spaces made one space.
+ */
+export const foldText = (text: string): string =>
+    text
+        .normalize('NFKC')
+        .toLowerCase()
+        .replace(/[ً-ٰٟـ]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/[\s\-_.'’]+/g, ' ')
+        .trim();
+
+/**
+ * The options a filter search leaves: those whose name (or another name it
+ * is known by, as the other language's) holds the query anywhere; every
+ * option for a blank query; and a ticked one always, so it can be unticked.
+ */
+export const matchOptions = <T extends { value: string; label: string; keywords?: string[] }>(
+    options: T[],
+    query: string,
+    chosen: (value: string) => boolean,
+): T[] => {
+    const q = foldText(query);
+    if (!q) return options;
+    return options.filter((o) => chosen(o.value) || [o.label, ...(o.keywords || [])].some((name) => foldText(name).includes(q)));
+};

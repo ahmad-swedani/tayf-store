@@ -141,7 +141,7 @@ function QuickViewDialog({ view, labels, onClose }: { view: View; labels: QuickV
                     </button>
                 </div>
 
-                <div className="max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain px-6 py-5">
+                <div className="scroll-pane max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain px-6 py-5">
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:items-start">
                         <div ref={picture} className="pedestal relative aspect-square w-full overflow-hidden rounded-2xl border border-[color-mix(in_srgb,var(--c-border)_60%,transparent)]">
                             <Image src={view.image} alt={view.name} fill sizes="(min-width: 640px) 320px, 90vw" className="object-contain p-4 mix-blend-multiply" />
